@@ -199,10 +199,25 @@ export function ProductCard({ app, featured = false }: { app: AppInfo; featured?
   );
 }
 
-export function LegalNav({ slug, appName, active }: { slug: string; appName: string; active: "privacy" | "terms" }) {
+export function LegalNav({
+  slug,
+  appName,
+  active,
+  hasHome = false,
+}: {
+  slug: string;
+  appName: string;
+  active: "home" | "privacy" | "terms";
+  hasHome?: boolean;
+}) {
   return (
     <nav className="legal-nav" aria-label={`${appName}の案内`}>
       <p className="legal-nav-label">{appName}</p>
+      {hasHome && (
+        <Link aria-current={active === "home" ? "page" : undefined} href={`/apps/${slug}/`}>
+          このアプリの紹介
+        </Link>
+      )}
       <Link aria-current={active === "privacy" ? "page" : undefined} href={`/apps/${slug}/privacy/`}>
         このアプリのプライバシーポリシー
       </Link>

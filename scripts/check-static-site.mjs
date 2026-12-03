@@ -74,6 +74,7 @@ const canonicalApps = [
   ["fp2", "FP2級"],
   ["fp3", "FP3級"],
   ["tableclock", "TableClock"],
+  ["build-diary", "Build Diary"],
 ];
 
 for (const [slug, name] of canonicalApps) {
