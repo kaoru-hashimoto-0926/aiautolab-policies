@@ -26,7 +26,7 @@ const principles = [
 
 export default function Home() {
   const liveApps = apps.filter((app) => app.status === "公開中");
-  const utilityApps = apps.filter((app) => app.kind === "utility");
+  const utilityApps = liveApps.filter((app) => app.kind === "utility");
   const featuredHeroApps = [...utilityApps, ...liveApps.filter((app) => app.kind !== "utility")].slice(0, 3);
   const preparingApps = apps.filter((app) => app.status === "準備中");
 

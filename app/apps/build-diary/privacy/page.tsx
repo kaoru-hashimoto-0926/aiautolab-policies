@@ -1,0 +1,474 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LegalNav, PageHero } from "../../../components";
+
+const canonical = "/apps/build-diary/privacy/";
+const title = "Build Diaryのプライバシーポリシー";
+
+export const metadata: Metadata = {
+  title,
+  description: "Build Diary における情報の取り扱いについて定めたプライバシーポリシーです。Build Diary Privacy Policy.",
+  alternates: { canonical },
+  openGraph: {
+    title,
+    description: "Build Diary における情報の取り扱いについてご案内します。",
+    url: canonical,
+  },
+};
+
+const contactEmail = "support@aiautolab.net";
+
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} rel="noreferrer" target="_blank">
+      {children} <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
+const scopesJa = [
+  ["メールアドレス（openid、userinfo.email）", "接続した Google アカウントのメールアドレス", "どのアカウントを接続しているかの表示"],
+  [
+    "Cloud Storage の読み取り（devstorage.read_only）",
+    "利用者が入力した Play Console のアカウントのレポート用バケットにある、インストール統計と売上レポートのファイル（stats/installs/・sales/）",
+    "ダウンロード数・国別ダウンロード数・売上の表示",
+  ],
+  ["Play Developer Reporting（playdeveloperreporting）", "利用者が Play Console で見られるアプリの一覧とアプリ名", "表示するアプリを選ぶため"],
+  ["AdMob の読み取り（admob.readonly、任意）", "AdMob のアカウント、アプリ、見込み収益", "広告収益の表示"],
+  [
+    "Google アナリティクスの読み取り（analytics.readonly、任意）",
+    "GA4 のプロパティとアプリのデータストリーム、アクティブユーザー数・新規ユーザー数の集計値",
+    "アクティブユーザーの表示",
+  ],
+];
+
+const scopesEn = [
+  ["Your email address (openid, userinfo.email)", "The email address of the connected Google account", "To show which account is connected"],
+  [
+    "Cloud Storage, read-only (devstorage.read_only)",
+    "The install statistics and sales report files (stats/installs/, sales/) in the Google Play Console report bucket of the developer account you enter",
+    "To show downloads, downloads by country and sales",
+  ],
+  ["Play Developer Reporting (playdeveloperreporting)", "The list of apps you can access in Play Console and their names", "So you can choose which apps to show"],
+  ["AdMob, read-only (admob.readonly) — optional", "Your AdMob publisher account, its apps and estimated earnings", "To show ad earnings"],
+  [
+    "Google Analytics, read-only (analytics.readonly) — optional",
+    "Your GA4 properties and app data streams, and the aggregated number of active users and new users",
+    "To show active users",
+  ],
+];
+
+function ScopeTable({ rows, head }: { rows: string[][]; head: [string, string, string] }) {
+  return (
+    <div className="legal-table-wrap">
+      <table className="legal-table">
+        <thead>
+          <tr>
+            {head.map((h) => (
+              <th key={h} scope="col">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row[0]}>
+              {row.map((cell) => (
+                <td key={cell}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export default function BuildDiaryPrivacyPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="PRIVACY / APP POLICY"
+        title={title}
+        lead="Build Diary における情報の取り扱いについてご案内します。"
+        breadcrumbs={[
+          { label: "ホーム", href: "/" },
+          { label: "Build Diary", href: "/apps/build-diary/" },
+          { label: "プライバシーポリシー" },
+        ]}
+      />
+      <section className="legal-section">
+        <div className="shell legal-layout">
+          <LegalNav slug="build-diary" appName="Build Diary" active="privacy" hasHome />
+          <article className="legal-article">
+            <p className="legal-scope-label">対象アプリ: Build Diary</p>
+            <p className="legal-lang-switch">
+              <a href="#english">English version is below.</a>
+            </p>
+            <p className="legal-intro">
+              橋本 薫（以下「運営者」）は、Android・iOS 向けアプリ「Build Diary」（以下「本アプリ」）における
+              情報の取り扱いを、以下のとおり定めます。
+            </p>
+
+            <h2>1. 概要</h2>
+            <ul>
+              <li>
+                本アプリは、Google Play Console・App Store Connect・AdMob・Google アナリティクス（Firebase）から、
+                利用者自身のアプリの数字を読み取って表示します。すべて読み取り専用です。
+              </li>
+              <li>
+                アプリの数字（ダウンロード数・売上・収益・ユーザー数）は利用者の端末に直接読み込み、端末の中だけに保存します。
+                運営者のサーバーに送ったり保存したりすることはありません（利用者が参加を選んだランキング機能で公開する数字を除きます。第 8 条）。
+              </li>
+              <li>
+                Google アカウントの接続のため、運営者のサーバーは、暗号化した Google のリフレッシュトークン、許可された権限、
+                Google アカウントのメールアドレスを保管します。それ以外の Google アカウントの情報はサーバーに保存しません。
+              </li>
+              <li>利用者のデータを販売しません。Google のユーザーデータを広告に使わず、AI・機械学習モデルの学習にも使いません。</li>
+            </ul>
+
+            <h2>2. 本アプリが読み取る Google のユーザーデータ</h2>
+            <p>Google の接続では、利用者が Google にログインし、読み取りの権限を選んで許可します。本アプリが求める権限は次のとおりです。</p>
+            <ScopeTable rows={scopesJa} head={["権限（OAuth スコープ）", "読み取るもの", "目的"]} />
+            <p>
+              これ以外の Google アカウントのデータは読み取りません。Google のサービスで何かを作成・変更・削除することもありません。
+              アナリティクスのデータは集計値だけで、利用者のアプリを使っている個々の人のデータは読み取りません。
+            </p>
+
+            <h2>3. Google のユーザーデータの利用目的</h2>
+            <p>Google のユーザーデータは、本アプリの中で利用者自身に数字を表示するためだけに使います。それ以外の目的には使いません。</p>
+
+            <h2>4. Google のユーザーデータの保存</h2>
+            <ul>
+              <li>
+                <strong>利用者の端末</strong>: Google から読み取った数字は、端末内の本アプリのデータベースに保存します。
+                アクセストークン（有効期限は約 1 時間）はメモリにだけ置きます。
+              </li>
+              <li>
+                <strong>運営者のサーバー</strong>: 毎回ログインし直さずにアクセストークンを受け取れるように、運営者のトークンサーバー
+                （Google Cloud Run と Cloud Firestore、東京リージョン）が、Google Cloud Key Management Service で暗号化した
+                リフレッシュトークンを、許可された権限・メールアドレス・作成日時・最終利用日時と一緒に保管します。
+                サーバー上の記録は Firebase Authentication の匿名 ID に紐付き、氏名は分かりません。
+                リフレッシュトークンを復号できるのはトークンサーバーだけです。レポートのデータそのものはサーバーを通りません。
+              </li>
+            </ul>
+
+            <h2>5. 第三者への提供</h2>
+            <p>
+              Google のユーザーデータを販売・貸与・共有しません。法令に基づく場合を除き、第三者に提供しません。
+              暗号化したトークンの保管には、委託先として Google Cloud（Google LLC）を利用しています。
+            </p>
+
+            <h2>6. 保存期間と削除</h2>
+            <ul>
+              <li>
+                <strong>接続の解除</strong>: 本アプリの 設定 &gt; データソース &gt; Google から「接続を解除」を押すと、
+                Google に許可の取り消しを依頼し、サーバーのトークンを削除し、端末に保存した Google Play・AdMob・Firebase のデータを削除します。
+              </li>
+              <li>
+                <strong>自動削除</strong>: 180 日間使われなかった接続は、Google で取り消したうえでサーバーから削除します。
+              </li>
+              <li>
+                <strong>アンインストール</strong>: 端末のデータは削除されます。サーバーのトークンは 180 日後に削除されます。
+                <ExternalLink href="https://myaccount.google.com/connections">Google アカウントの接続管理（外部サイト）</ExternalLink>
+                からいつでも取り消せます。
+              </li>
+              <li>
+                <strong>端末のデータ</strong>: 端末に保存した数字は、3 年を過ぎたものから順に要約し、10 年を過ぎたものは削除します。
+              </li>
+              <li>
+                <a href={`mailto:${contactEmail}`}>{contactEmail}</a> へのご連絡でも削除を承ります。
+              </li>
+            </ul>
+
+            <h2>7. Limited Use（利用の制限）</h2>
+            <p>
+              本アプリが Google API から受け取った情報の利用と、他のアプリへの移転は、
+              <ExternalLink href="https://developers.google.com/terms/api-services-user-data-policy">
+                Google API サービスのユーザーデータに関するポリシー（外部サイト）
+              </ExternalLink>
+              （Limited Use の要件を含む）に従います。
+            </p>
+
+            <h2>8. ランキング機能（参加は任意）</h2>
+            <p>
+              ランキングに参加した場合に限り、次の情報を運営者のサーバー（Google Cloud / Firebase）に送信・保存し、
+              ほかの利用者に公開します。参加しなければ、これらの情報は送信されません。
+            </p>
+            <ul>
+              <li>ニックネーム</li>
+              <li>利用者がランキングに登録したアプリの名前と、そのダウンロード数・伸び率・ストアの評価</li>
+              <li>利用者が作成したコミュニティの名前・説明・公開設定（非公開コミュニティは招待コードを知っている利用者にだけ表示されます）</li>
+            </ul>
+            <p>
+              売上・広告収益の金額、ストアや Google の接続情報、ランキングに登録していないアプリの情報は、送信も公開もしません。
+              ランキングから退出すると、公開していた情報はランキングから削除されます。作成したコミュニティは作成者が削除できます。
+              不適切なニックネーム・コミュニティ名は、自動のチェックや運営者の判断により、表示しない、または削除することがあります。
+            </p>
+
+            <h2>9. その他の情報</h2>
+            <ul>
+              <li>
+                <strong>App Store Connect</strong>: API キー・キー ID・Issuer ID は端末（Keychain / Android Keystore）にだけ保存し、
+                Apple にだけ送ります。運営者のサーバーには送りません。App Store Connect から読み込む売上・ダウンロードのレポートと、
+                カスタマーレビュー（レビュー本文とレビュアーのニックネーム）は、端末に直接読み込んで表示するだけで、運営者のサーバーには送りません。
+              </li>
+              <li>
+                <strong>アプリの確認と匿名 ID</strong>: 正規のアプリだけがトークンサーバーを使えるように、
+                Firebase App Check（Play Integrity / App Attest）と Firebase 匿名認証（Google LLC）を使います。
+              </li>
+              <li>
+                <strong>公開情報の取得</strong>: アプリのアイコンやストアの評価を表示するため、Apple（itunes.apple.com）と
+                Google Play（play.google.com）の公開ページから情報を取得します。また、表示用のフォントを Google Fonts から取得します。
+                これらの通信では、通常の通信と同様に IP アドレス等が各社に送られます。
+              </li>
+              <li>
+                <strong>共有</strong>: 共有ボタンを押したときに限り、数字をまとめた画像を端末の共有機能に渡します。共有先は利用者が選びます。
+              </li>
+              <li>
+                <strong>広告</strong>: 無料版では Google AdMob（Google LLC）の広告を表示します。Google Mobile Ads SDK は、
+                広告の表示と効果測定のため、端末の識別子（広告 ID など）、IP アドレス、おおよその位置、端末とアプリの情報、
+                広告の表示・クリックの情報を収集することがあります。必要な地域では事前に同意をお願いします。
+                広告のパーソナライズや広告 ID は、端末の設定から制限・リセットできます。
+              </li>
+              <li>
+                <strong>購入</strong>: 投げ銭やサブスクリプションなどアプリ内の購入は、Google Play または App Store が処理します。
+                運営者は支払い情報を受け取りません。投げ銭で受け取った更新チケットや、更新までの残り時間は端末の中だけで管理します。
+              </li>
+            </ul>
+
+            <h2>10. 安全管理</h2>
+            <p>
+              通信は HTTPS で暗号化します。リフレッシュトークンは Cloud KMS で暗号化し、サーバーのデータにはサーバー専用の
+              サービスアカウントだけがアクセスできます。セキュリティ上の問題が発生し、またはそのおそれがある場合は、
+              情報を守るため、予告なくサービスの全部または一部を停止し、保管しているトークンを失効・削除することがあります
+              （詳しくは<Link href="/apps/build-diary/terms/">Build Diaryの利用規約</Link>第 9 条）。
+            </p>
+
+            <h2>11. 子どもの利用</h2>
+            <p>本アプリはアプリ開発者向けで、13 歳未満の子どもを対象としていません。</p>
+
+            <h2>12. 変更</h2>
+            <p>
+              本ポリシーを変更するときは、このページに掲載し、最終更新日を更新します。
+              Google のユーザーデータを新しい方法で使う場合は、事前に同意をお願いします。
+            </p>
+
+            <h2>13. お問い合わせ</h2>
+            <dl>
+              <div>
+                <dt>アプリ名</dt>
+                <dd>Build Diary</dd>
+              </div>
+              <div>
+                <dt>運営者</dt>
+                <dd>橋本 薫</dd>
+              </div>
+              <div>
+                <dt>メールアドレス</dt>
+                <dd>
+                  <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+                </dd>
+              </div>
+            </dl>
+            <p className="updated">施行日・最終更新日: 2026年12月3日</p>
+
+            {/* ---------------- English ---------------- */}
+            <div className="legal-lang-divider" id="english" lang="en">
+              <p className="legal-intro">
+                <strong>Build Diary Privacy Policy</strong>
+                <br />
+                This Privacy Policy explains how Kaoru Hashimoto (&quot;we&quot;, &quot;us&quot;) handles information in the
+                Build Diary mobile app for Android and iOS (the &quot;App&quot;).
+              </p>
+
+              <h2>1. Summary</h2>
+              <ul>
+                <li>
+                  The App shows metrics of your own apps from Google Play Console, App Store Connect, AdMob and Google Analytics
+                  for Firebase. All access is read-only.
+                </li>
+                <li>
+                  Your app metrics (downloads, sales, earnings, users) are downloaded directly to your device and stored only on
+                  your device. They are never sent to or stored on our servers, except the figures you choose to publish in
+                  Rankings (Section 8).
+                </li>
+                <li>
+                  To connect your Google account, our server keeps an encrypted Google refresh token, the permissions you granted
+                  and your Google account email address. Nothing else from your Google account is stored on our servers.
+                </li>
+                <li>
+                  We do not sell your data, do not use Google user data for advertising, and do not use it to train AI or
+                  machine-learning models.
+                </li>
+              </ul>
+
+              <h2>2. Google user data we access</h2>
+              <p>
+                When you connect Google, you sign in with Google and choose which read-only permissions to grant. The App
+                requests:
+              </p>
+              <ScopeTable rows={scopesEn} head={["Permission (OAuth scope)", "What the App reads", "Why"]} />
+              <p>
+                The App does not read any other data in your Google account, and it never creates, changes or deletes anything
+                in your Google services. The Analytics data is aggregated counts only; the App does not access data about
+                individual users of your apps.
+              </p>
+
+              <h2>3. How we use Google user data</h2>
+              <p>Google user data is used only to show your own metrics to you inside the App. We do not use it for any other purpose.</p>
+
+              <h2>4. How Google user data is stored</h2>
+              <ul>
+                <li>
+                  <strong>On your device</strong>: the metrics read from Google are stored in the App&apos;s local database on
+                  your device. Access tokens (valid for about one hour) are kept in memory only.
+                </li>
+                <li>
+                  <strong>On our server</strong>: to let the App get access tokens without asking you to sign in again, our token
+                  server (Google Cloud Run and Cloud Firestore, Tokyo region) stores your Google refresh token encrypted with
+                  Google Cloud Key Management Service, together with the granted scopes, your Google account email address, and
+                  the times it was created and last used. The server is linked to an anonymous ID created by Firebase
+                  Authentication; it does not know your name. Only the token server can decrypt the refresh token. The report data
+                  itself never passes through our server.
+                </li>
+              </ul>
+
+              <h2>5. Sharing</h2>
+              <p>
+                We do not sell, rent or share Google user data with anyone. We do not transfer it to third parties, except to the
+                extent required by law. Our server uses Google Cloud (Google LLC) as a service provider to store the encrypted
+                token.
+              </p>
+
+              <h2>6. Retention and deletion</h2>
+              <ul>
+                <li>
+                  <strong>Disconnect</strong>: In the App, go to Settings &gt; Data sources &gt; Google and tap Disconnect. The
+                  App asks Google to revoke the permission, deletes the token from our server, and deletes the Google Play, AdMob
+                  and Firebase data stored on your device.
+                </li>
+                <li>
+                  <strong>Automatic deletion</strong>: If a connection is not used for 180 days, we revoke it with Google and
+                  delete it from our server.
+                </li>
+                <li>
+                  <strong>Uninstalling</strong> the App deletes the data stored on your device. The token on our server is then
+                  deleted after 180 days, or you can revoke access at any time at{" "}
+                  <ExternalLink href="https://myaccount.google.com/connections">myaccount.google.com/connections</ExternalLink>.
+                </li>
+                <li>
+                  <strong>Data on your device</strong>: metrics older than 3 years are summarized, and metrics older than 10 years
+                  are deleted.
+                </li>
+                <li>
+                  You can also ask us to delete your data by emailing <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+                </li>
+              </ul>
+
+              <h2>7. Limited Use</h2>
+              <p>
+                Build Diary&apos;s use and transfer to any other app of information received from Google APIs will adhere to the{" "}
+                <ExternalLink href="https://developers.google.com/terms/api-services-user-data-policy">
+                  Google API Services User Data Policy
+                </ExternalLink>
+                , including the Limited Use requirements.
+              </p>
+
+              <h2>8. Rankings (optional)</h2>
+              <p>
+                Only if you join Rankings, the following information is sent to and stored on our server (Google Cloud /
+                Firebase) and shown to other users. If you do not join, none of it is sent.
+              </p>
+              <ul>
+                <li>Your nickname</li>
+                <li>The names of the apps you add to Rankings, and their downloads, growth rate and store rating</li>
+                <li>
+                  The name, description and visibility of communities you create (private communities are shown only to users who
+                  have the invite code)
+                </li>
+              </ul>
+              <p>
+                Sales and ad-earnings amounts, your store and Google connection details, and apps you did not add are never sent or
+                published. When you leave Rankings, the information you published is removed from Rankings. Community owners can
+                delete their communities. Inappropriate nicknames or community names may be hidden or removed by automatic checks or
+                at our discretion.
+              </p>
+
+              <h2>9. Other information</h2>
+              <ul>
+                <li>
+                  <strong>App Store Connect</strong>: Your App Store Connect API key, Key ID and Issuer ID are stored only on your
+                  device (Keychain / Android Keystore) and sent only to Apple. They are never sent to our server. Sales and download
+                  reports and customer reviews (review text and reviewer nicknames) are downloaded directly to your device for
+                  display and are not sent to our server.
+                </li>
+                <li>
+                  <strong>App integrity and anonymous ID</strong>: The App uses Firebase App Check (Play Integrity / App Attest) and
+                  Firebase Anonymous Authentication (Google LLC) so that only the genuine App can use our token server.
+                </li>
+                <li>
+                  <strong>Public information</strong>: To show app icons and store ratings, the App fetches public pages from Apple
+                  (itunes.apple.com) and Google Play (play.google.com). It also downloads display fonts from Google Fonts. As with any
+                  connection, your IP address and similar information are sent to these companies.
+                </li>
+                <li>
+                  <strong>Sharing</strong>: Only when you tap Share, an image of your metrics is passed to your device&apos;s share
+                  sheet. You choose where it goes.
+                </li>
+                <li>
+                  <strong>Ads</strong>: The free version shows ads from Google AdMob (Google LLC). The Google Mobile Ads SDK may
+                  collect device identifiers (such as the advertising ID), IP address, approximate location, device and app
+                  information, and ad interaction data to show and measure ads. Where required, we ask for your consent first. You
+                  can limit ad personalization or reset your advertising ID in your device settings.
+                </li>
+                <li>
+                  <strong>Purchases</strong>: In-app purchases, including tips and subscriptions, are processed by Google Play or the
+                  App Store. We do not receive your payment information. Refresh tickets received from tips and the remaining time
+                  until the next refresh are managed only on your device.
+                </li>
+              </ul>
+
+              <h2>10. Security</h2>
+              <p>
+                Communication is encrypted with HTTPS. Refresh tokens are encrypted with Cloud KMS, and access to the server&apos;s
+                data is limited to the server&apos;s own service account. If a security problem occurs or is suspected, we may
+                suspend all or part of the service and revoke or delete stored tokens without prior notice to protect your
+                information (see Article 9 of the <Link href="/apps/build-diary/terms/#english">Terms of Service</Link>).
+              </p>
+
+              <h2>11. Children</h2>
+              <p>The App is intended for app developers and is not directed at children under 13.</p>
+
+              <h2>12. Changes</h2>
+              <p>
+                If we change this policy, we will post the new version on this page and update the date below. If we start using
+                Google user data in a new way, we will ask for your consent first.
+              </p>
+
+              <h2>13. Contact</h2>
+              <dl>
+                <div>
+                  <dt>App</dt>
+                  <dd>Build Diary</dd>
+                </div>
+                <div>
+                  <dt>Operator</dt>
+                  <dd>Kaoru Hashimoto</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+                  </dd>
+                </div>
+              </dl>
+              <p className="updated">Effective date / Last updated: December 3, 2026</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </>
+  );
+}
