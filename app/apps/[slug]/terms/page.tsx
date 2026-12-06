@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LegalNav, PageHero, StaticRedirect } from "../../../components";
-import { allAppSlugs, getApp, isAppSlugAlias } from "../../../data";
+import { getApp, isAppSlugAlias, templateLegalSlugs } from "../../../data";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return allAppSlugs.map((slug) => ({ slug }));
+  return templateLegalSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({

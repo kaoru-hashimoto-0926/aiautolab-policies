@@ -17,6 +17,8 @@ export type AppInfo = {
   legalName: string;
   legalPurpose: string;
   nonOfficialNotice?: string;
+  /** true のアプリは app/apps/{slug}/privacy|terms に専用ページを持ち、共通テンプレートを使わない */
+  customLegalPages?: boolean;
 };
 
 export const apps: AppInfo[] = [
@@ -494,6 +496,30 @@ export const apps: AppInfo[] = [
       "本アプリは、経済産業省および一般財団法人電気技術者試験センターとは一切関係のない非公式アプリです。",
   },
   {
+    slug: "build-diary",
+    name: "Build Diary",
+    shortName: "Build Diary",
+    eyebrow: "DEVELOPER TOOL",
+    status: "準備中",
+    description: "ダウンロード数・売上・広告収益・ユーザー数を、ひとつの画面で確認できる個人開発者向けアプリ。",
+    longDescription:
+      "Google Play Console、App Store Connect、AdMob、Google アナリティクス（Firebase）から、自分のアプリの数字を読み取り専用でまとめて表示する、個人でアプリを作っている人のためのアプリです。",
+    platforms: "Android・iOS",
+    icon: "/assets/images/build-diary.png",
+    accent: "mint",
+    kind: "utility",
+    features: [
+      "Google Play・App Store のダウンロード数と売上",
+      "AdMob の見込み収益",
+      "Google アナリティクスのアクティブユーザー",
+      "すべて読み取り専用で接続",
+      "数字は端末の中だけに保存",
+    ],
+    legalName: "Build Diary",
+    legalPurpose: "利用者自身のアプリのダウンロード数・売上・広告収益・ユーザー数を表示するアプリケーション",
+    customLegalPages: true,
+  },
+  {
     slug: "tableclock",
     name: "TableClock",
     shortName: "TableClock",
@@ -543,3 +569,6 @@ export function isAppSlugAlias(slug: string) {
 }
 
 export const allAppSlugs = [...apps.map((app) => app.slug), ...Object.keys(slugAliases)];
+
+/** 共通テンプレート（app/apps/[slug]/privacy|terms）で生成する slug */
+export const templateLegalSlugs = allAppSlugs.filter((slug) => !getApp(slug)?.customLegalPages);
