@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | AIAutoLab",
   },
   description:
-    "AIAutoLabは、学習アプリから日常を支える実用ツールまで、シンプルで使いやすいモバイルアプリを企画・開発・運営しています。",
+    "AIAutoLabは、ITパスポート・情報セキュリティマネジメント・基本情報技術者・FP1〜3級の過去問題集アプリ（全問解説つき）や生成AIパスポートの問題集アプリなど、シンプルで使いやすいモバイルアプリを企画・開発・運営しています。",
   icons: {
     icon: "/assets/images/logo.svg",
   },

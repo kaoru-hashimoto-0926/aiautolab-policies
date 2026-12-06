@@ -86,9 +86,41 @@ for (const [slug, name] of canonicalApps) {
   }
 }
 
+// LLMO・検索向けのファイル（llms.txt・robots.txt・sitemap.xml・トップの構造化データ）
+const expectedFacts = ["全951問", "全2,699問", "全448問", "全1,840問", "全450問", "全420問", "全300問"];
+for (const name of ["llms.txt", "robots.txt", "sitemap.xml"]) {
+  try {
+    const text = await readFile(path.join(root, name), "utf8");
+    if (name === "llms.txt") {
+      for (const fact of expectedFacts) if (!text.includes(fact)) errors.push(`/llms.txt: 「${fact}」がありません`);
+    }
+    if (name === "robots.txt" && !text.includes("Sitemap: https://aiautolab.net/sitemap.xml")) {
+      errors.push("/robots.txt: sitemap の行がありません");
+    }
+  } catch {
+    errors.push(`/${name}: ファイルがありません`);
+  }
+}
+const homeHtml = cache.get(path.join(root, "index.html")) ?? "";
+const jsonLdMatch = homeHtml.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
+if (!jsonLdMatch) {
+  errors.push("/: 構造化データ（JSON-LD）がありません");
+} else {
+  try {
+    const graph = JSON.parse(jsonLdMatch[1])["@graph"];
+    const list = graph.find((node) => node["@type"] === "ItemList");
+    if (!list?.itemListElement?.length) errors.push("/: JSON-LD にアプリの一覧がありません");
+  } catch (error) {
+    errors.push(`/: JSON-LD を読めません（${error.message}）`);
+  }
+}
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`OK: ${htmlFiles.length}個のHTMLについて内部リンク・アンカー・アプリ規約の対象名・パンくずを確認しました。`);
+  console.log(
+    `OK: ${htmlFiles.length}個のHTMLについて内部リンク・アンカー・アプリ規約の対象名・パンくず、` +
+      "llms.txt・robots.txt・sitemap.xml・トップの構造化データを確認しました。",
+  );
 }
