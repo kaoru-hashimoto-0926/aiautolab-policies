@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { apps } from "./data";
+import { apps, hasDetailPage } from "./data";
 import { SITE_URL } from "./site-facts";
 
 export const dynamic = "force-static";
@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["/", "/about/", "/contact/", "/legal/", "/legal/privacy/", "/legal/terms/"];
   for (const app of apps) {
-    if (app.slug === "build-diary") pages.push("/apps/build-diary/");
+    if (app.slug === "build-diary" || hasDetailPage(app)) pages.push(`/apps/${app.slug}/`);
     pages.push(`/apps/${app.slug}/privacy/`, `/apps/${app.slug}/terms/`);
   }
   return pages.map((path) => ({ url: `${SITE_URL}${path}` }));

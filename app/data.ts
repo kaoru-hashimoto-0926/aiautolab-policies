@@ -631,3 +631,14 @@ export const allAppSlugs = [...apps.map((app) => app.slug), ...Object.keys(slugA
 
 /** 共通テンプレート（app/apps/[slug]/privacy|terms）で生成する slug */
 export const templateLegalSlugs = allAppSlugs.filter((slug) => !getApp(slug)?.customLegalPages);
+
+/** アプリごとの紹介ページ（app/apps/[slug]/page.tsx）を持つか。公開中の試験対策アプリだけ */
+export function hasDetailPage(app: AppInfo) {
+  return app.status === "公開中" && app.kind === "learning";
+}
+
+/** 紹介ページを生成する slug（別名 slug は正規の紹介ページへ転送する） */
+export const detailPageSlugs = allAppSlugs.filter((slug) => {
+  const app = getApp(slug);
+  return app ? hasDetailPage(app) : false;
+});

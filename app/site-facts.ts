@@ -1,4 +1,4 @@
-import { apps, type AppInfo } from "./data";
+import { apps, hasDetailPage, type AppInfo } from "./data";
 
 /** サイトの正規 URL（末尾スラッシュなし） */
 export const SITE_URL = "https://aiautolab.net";
@@ -12,7 +12,12 @@ export const liveApps = apps.filter((app) => app.status === "公開中");
 /** 準備中のアプリ */
 export const preparingApps = apps.filter((app) => app.status === "準備中");
 
-/** 共通テンプレートの規約ページを持つアプリかどうか */
+/** アプリの紹介ページの URL */
+export function detailUrl(app: AppInfo) {
+  return `${SITE_URL}/apps/${app.slug}/`;
+}
+
+/** アプリの規約ページの URL */
 function legalUrl(app: AppInfo, type: "privacy" | "terms") {
   return `${SITE_URL}/apps/${app.slug}/${type}/`;
 }
@@ -69,11 +74,32 @@ export function buildHomeJsonLd() {
   };
 }
 
+/**
+ * アプリの紹介ページに埋め込む JSON-LD（MobileApplication とパンくず）
+ */
+export function buildAppPageJsonLd(app: AppInfo) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildAppJsonLd(app, `${SITE_URL}/#organization`),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "ホーム", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: app.shortName, item: detailUrl(app) },
+        ],
+      },
+    ],
+  };
+}
+
 /** 1つのアプリの MobileApplication */
 function buildAppJsonLd(app: AppInfo, organizationId: string) {
   const storeUrls = app.stores?.map((store) => store.href) ?? [];
+  const pageUrl = hasDetailPage(app) ? detailUrl(app) : storeUrls[0];
   return {
     "@type": "MobileApplication",
+    ...(hasDetailPage(app) ? { "@id": `${detailUrl(app)}#app` } : {}),
     name: app.legalName,
     alternateName: app.shortName,
     description: app.longDescription,
@@ -84,7 +110,8 @@ function buildAppJsonLd(app: AppInfo, organizationId: string) {
     offers: { "@type": "Offer", price: 0, priceCurrency: "JPY" },
     ...(app.features ? { featureList: app.features } : {}),
     ...(app.examName ? { about: { "@type": "Thing", name: app.examName } } : {}),
-    ...(storeUrls.length ? { url: storeUrls[0], sameAs: storeUrls } : {}),
+    ...(pageUrl ? { url: pageUrl } : {}),
+    ...(storeUrls.length ? { sameAs: storeUrls } : {}),
     ...(app.icon ? { image: `${SITE_URL}${app.icon}` } : {}),
     publisher: { "@id": organizationId },
   };
@@ -119,6 +146,7 @@ export function buildLlmsTxt() {
     for (const item of app.coverage ?? []) lines.push(`  - ${item}`);
     lines.push(`- 概要: ${app.longDescription}`);
     if (app.features?.length) lines.push(`- 主な機能: ${app.features.join("、")}`);
+    lines.push(`- 紹介ページ: ${detailUrl(app)}`);
     lines.push(`- 対応OS: ${app.platforms}`);
     lines.push("- 価格: 無料（広告を非表示にするアプリ内購入あり）");
     for (const store of app.stores ?? []) {

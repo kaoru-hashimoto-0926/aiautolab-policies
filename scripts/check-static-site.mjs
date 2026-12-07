@@ -86,6 +86,26 @@ for (const [slug, name] of canonicalApps) {
   }
 }
 
+// アプリの紹介ページ（公開中の試験対策アプリ7本）: 問題数と構造化データがあるか
+const detailFacts = [
+  ["genai-passport", "全951問"],
+  ["itpass", "全2,699問"],
+  ["sg", "全448問"],
+  ["fe", "全1,840問"],
+  ["fp1", "全450問"],
+  ["fp2", "全420問"],
+  ["fp3", "全300問"],
+];
+for (const [slug, fact] of detailFacts) {
+  const html = cache.get(path.join(root, "apps", slug, "index.html"));
+  if (!html) {
+    errors.push(`/apps/${slug}/: 紹介ページがありません`);
+    continue;
+  }
+  if (!html.includes(fact)) errors.push(`/apps/${slug}/: 「${fact}」がありません`);
+  if (!html.includes('"@type":"MobileApplication"')) errors.push(`/apps/${slug}/: 構造化データがありません`);
+}
+
 // LLMO・検索向けのファイル（llms.txt・robots.txt・sitemap.xml・トップの構造化データ）
 const expectedFacts = ["全951問", "全2,699問", "全448問", "全1,840問", "全450問", "全420問", "全300問"];
 for (const name of ["llms.txt", "robots.txt", "sitemap.xml"]) {
@@ -121,6 +141,6 @@ if (errors.length) {
 } else {
   console.log(
     `OK: ${htmlFiles.length}個のHTMLについて内部リンク・アンカー・アプリ規約の対象名・パンくず、` +
-      "llms.txt・robots.txt・sitemap.xml・トップの構造化データを確認しました。",
+      "アプリの紹介ページ、llms.txt・robots.txt・sitemap.xml・トップの構造化データを確認しました。",
   );
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { AppInfo } from "./data";
+import { hasDetailPage, type AppInfo } from "./data";
 
 export type BreadcrumbItem = {
   label: string;
@@ -190,6 +190,7 @@ export function ProductCard({ app, featured = false }: { app: AppInfo; featured?
             </a>
           ))}
           <div className="policy-links">
+            {hasDetailPage(app) && <Link href={`/apps/${app.slug}/`}>アプリの紹介</Link>}
             <Link href={`/apps/${app.slug}/privacy/`}>プライバシーポリシー</Link>
             <Link href={`/apps/${app.slug}/terms/`}>利用規約</Link>
           </div>
