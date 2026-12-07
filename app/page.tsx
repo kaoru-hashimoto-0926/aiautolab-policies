@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductCard } from "./components";
 import { apps } from "./data";
+import { buildHomeJsonLd } from "./site-facts";
 
 const principles = [
   {
@@ -30,8 +31,12 @@ export default function Home() {
   const featuredHeroApps = [...utilityApps, ...liveApps.filter((app) => app.kind !== "utility")].slice(0, 3);
   const preparingApps = apps.filter((app) => app.status === "準備中");
 
+  // 検索エンジン・AI 向けの構造化データ（< を逃がして script の閉じタグ混入を防ぐ）
+  const jsonLd = JSON.stringify(buildHomeJsonLd()).replace(/</g, "\\u003c");
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <section className="hero">
         <div className="shell hero-inner">
           <div className="hero-headline">

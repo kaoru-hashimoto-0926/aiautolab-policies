@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LegalNav, PageHero, StaticRedirect } from "../../../components";
-import { getApp, isAppSlugAlias, templateLegalSlugs } from "../../../data";
+import { getApp, hasDetailPage, isAppSlugAlias, templateLegalSlugs } from "../../../data";
 
 export const dynamicParams = false;
 
@@ -50,13 +50,13 @@ export default async function AppTermsPage({ params }: { params: Promise<{ slug:
         lead={`${app.name}の利用条件をご案内します。`}
         breadcrumbs={[
           { label: "ホーム", href: "/" },
-          { label: app.shortName, href: "/#products" },
+          { label: app.shortName, href: hasDetailPage(app) ? `/apps/${app.slug}/` : "/#products" },
           { label: "利用規約" },
         ]}
       />
       <section className="legal-section">
         <div className="shell legal-layout">
-          <LegalNav slug={app.slug} appName={app.shortName} active="terms" />
+          <LegalNav slug={app.slug} appName={app.shortName} active="terms" hasHome={hasDetailPage(app)} />
           <article className="legal-article">
             <p className="legal-scope-label">対象アプリ: {app.name}</p>
             <p className="legal-intro">
