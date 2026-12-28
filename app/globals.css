@@ -1565,6 +1565,11 @@
     justify-content: center;
   }
 
+  /* 幅の広い表は、画面を広げずに表の中で横に送る */
+  .legal-layout > * {
+    min-width: 0;
+  }
+
   .legal-nav {
     position: sticky;
     top: 110px;

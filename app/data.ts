@@ -637,6 +637,22 @@ export const apps: AppInfo[] = [
     legalName: "TableClock",
     legalPurpose: "シンプルで見やすい時計表示を提供するアプリケーション",
   },
+  {
+    slug: "mars-drone",
+    name: "火星ドローン（仮称）",
+    shortName: "火星ドローン（仮称）",
+    eyebrow: "GAME",
+    status: "準備中",
+    description: "実際の観測データをもとにした火星の景色の中を、ドローンで自由に飛べる散策ゲーム。",
+    longDescription:
+      "実際の観測データをもとに再現した火星の景色の中を、ドローンで自由に飛び回り、その場所について知ることができるゲームです。",
+    platforms: "Android・iOS",
+    accent: "orange",
+    kind: "utility",
+    legalName: "火星ドローン（仮称）",
+    legalPurpose: "火星などの景色の中を飛び、その場所について知ることができるゲーム",
+    customLegalPages: true,
+  },
 ];
 
 export const slugAliases: Record<string, string> = {
