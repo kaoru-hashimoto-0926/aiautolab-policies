@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { LegalNav, PageHero } from "../../../components";
 
-const canonical = "/apps/mars-drone/privacy/";
-const title = "火星ドローン（仮称）のプライバシーポリシー";
+const canonical = "/apps/droneworlds/privacy/";
+const title = "惑星さんぽのプライバシーポリシー";
 
-// 下書き。正式名称と【 】の所が決まり、公開するときに robots の指定を外す。
+// 下書き。【 】の所が決まり、公開するときに robots の指定を外す。
 export const metadata: Metadata = {
   title,
-  description: "火星ドローン（仮称）における情報の取り扱いについてご案内します。",
+  description: "惑星さんぽにおける情報の取り扱いについてご案内します。",
   alternates: { canonical },
   robots: { index: false, follow: false },
-  openGraph: { title, description: "火星ドローン（仮称）における情報の取り扱いについてご案内します。", url: canonical },
+  openGraph: { title, description: "惑星さんぽにおける情報の取り扱いについてご案内します。", url: canonical },
 };
 
 /** 広告 SDK が送信する情報（送信される情報、利用目的）。SDK の版を変えたら見直す */
@@ -21,26 +21,26 @@ const externalData = [
   ["端末とアプリの情報、動作の速さ、クラッシュなどの診断情報", "広告配信用プログラムの不具合の調査と改善、広告、分析"],
 ];
 
-export default function MarsDronePrivacyPage() {
+export default function DroneWorldsPrivacyPage() {
   return (
     <>
       <PageHero
         eyebrow="PRIVACY / APP POLICY"
         title={title}
-        lead="火星ドローン（仮称）における情報の取り扱いについてご案内します。"
+        lead="惑星さんぽにおける情報の取り扱いについてご案内します。"
         breadcrumbs={[
           { label: "ホーム", href: "/" },
-          { label: "火星ドローン（仮称）", href: "/#products" },
+          { label: "惑星さんぽ", href: "/#products" },
           { label: "プライバシーポリシー" },
         ]}
       />
       <section className="legal-section">
         <div className="shell legal-layout">
-          <LegalNav slug="mars-drone" appName="火星ドローン（仮称）" active="privacy" />
+          <LegalNav slug="droneworlds" appName="惑星さんぽ" active="privacy" />
           <article className="legal-article">
-            <p className="legal-scope-label">対象アプリ: 火星ドローン（仮称）</p>
+            <p className="legal-scope-label">対象アプリ: 惑星さんぽ</p>
             <p className="legal-intro">
-              橋本 薫（以下「開発者」）は、Android・iOS 向けアプリ「火星ドローン（仮称）」（以下「本アプリ」）における利用者の情報の取り扱いを、以下のとおり定めます。
+              橋本 薫（以下「開発者」）は、Android・iOS 向けアプリ「惑星さんぽ」（以下「本アプリ」）における利用者の情報の取り扱いを、以下のとおり定めます。
             </p>
             <p className="legal-notice">
               <strong>下書き</strong>
@@ -113,7 +113,7 @@ export default function MarsDronePrivacyPage() {
             <p>本ポリシーを変更するときは、このページに掲載し、最終更新日を更新します。送信する情報や送信先が増えるなどの重要な変更は、本アプリの中でもお知らせします。</p>
             <h2>12. お問い合わせ</h2>
             <dl>
-              <div><dt>アプリ名</dt><dd>火星ドローン（仮称）</dd></div>
+              <div><dt>アプリ名</dt><dd>惑星さんぽ</dd></div>
               <div><dt>開発者</dt><dd>橋本 薫</dd></div>
               <div><dt>メールアドレス</dt><dd><a href="mailto:info@aiautolab.net">info@aiautolab.net</a></dd></div>
             </dl>

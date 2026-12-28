@@ -2,38 +2,38 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalNav, PageHero } from "../../../components";
 
-const canonical = "/apps/mars-drone/terms/";
-const title = "火星ドローン（仮称）の利用規約";
+const canonical = "/apps/droneworlds/terms/";
+const title = "惑星さんぽの利用規約";
 
-// 下書き。正式名称と【 】の所が決まり、公開するときに robots の指定を外す。
+// 下書き。【 】の所が決まり、公開するときに robots の指定を外す。
 export const metadata: Metadata = {
   title,
-  description: "火星ドローン（仮称）の利用条件をご案内します。",
+  description: "惑星さんぽの利用条件をご案内します。",
   alternates: { canonical },
   robots: { index: false, follow: false },
-  openGraph: { title, description: "火星ドローン（仮称）の利用条件をご案内します。", url: canonical },
+  openGraph: { title, description: "惑星さんぽの利用条件をご案内します。", url: canonical },
 };
 
-export default function MarsDroneTermsPage() {
+export default function DroneWorldsTermsPage() {
   return (
     <>
       <PageHero
         eyebrow="TERMS / APP POLICY"
         title={title}
-        lead="火星ドローン（仮称）の利用条件をご案内します。"
+        lead="惑星さんぽの利用条件をご案内します。"
         breadcrumbs={[
           { label: "ホーム", href: "/" },
-          { label: "火星ドローン（仮称）", href: "/#products" },
+          { label: "惑星さんぽ", href: "/#products" },
           { label: "利用規約" },
         ]}
       />
       <section className="legal-section">
         <div className="shell legal-layout">
-          <LegalNav slug="mars-drone" appName="火星ドローン（仮称）" active="terms" />
+          <LegalNav slug="droneworlds" appName="惑星さんぽ" active="terms" />
           <article className="legal-article">
-            <p className="legal-scope-label">対象アプリ: 火星ドローン（仮称）</p>
+            <p className="legal-scope-label">対象アプリ: 惑星さんぽ</p>
             <p className="legal-intro">
-              この利用規約（以下「本規約」）は、橋本 薫（以下「開発者」）が提供するアプリ「火星ドローン（仮称）」（以下「本アプリ」）の利用条件を定めるものです。本アプリを利用する方は、本規約に同意したものとみなします。
+              この利用規約（以下「本規約」）は、橋本 薫（以下「開発者」）が提供するアプリ「惑星さんぽ」（以下「本アプリ」）の利用条件を定めるものです。本アプリを利用する方は、本規約に同意したものとみなします。
             </p>
             <p className="legal-notice">
               <strong>下書き</strong>
@@ -90,11 +90,11 @@ export default function MarsDroneTermsPage() {
             <p>本規約は日本法に準拠します。本アプリに関する紛争は、東京地方裁判所を第一審の専属的合意管轄裁判所とします。</p>
             <h2>第12条（お問い合わせ）</h2>
             <dl>
-              <div><dt>アプリ名</dt><dd>火星ドローン（仮称）</dd></div>
+              <div><dt>アプリ名</dt><dd>惑星さんぽ</dd></div>
               <div><dt>開発者</dt><dd>橋本 薫</dd></div>
               <div><dt>メールアドレス</dt><dd><a href="mailto:info@aiautolab.net">info@aiautolab.net</a></dd></div>
             </dl>
-            <p>個人情報の取り扱いは、<Link href="/apps/mars-drone/privacy/">火星ドローン（仮称）のプライバシーポリシー</Link>に定めます。</p>
+            <p>個人情報の取り扱いは、<Link href="/apps/droneworlds/privacy/">惑星さんぽのプライバシーポリシー</Link>に定めます。</p>
             <p className="updated">施行日: 【公開日】</p>
           </article>
         </div>
