@@ -205,11 +205,13 @@ export function LegalNav({
   appName,
   active,
   hasHome = false,
+  hasTokushoho = false,
 }: {
   slug: string;
   appName: string;
-  active: "home" | "privacy" | "terms";
+  active: "home" | "privacy" | "terms" | "tokushoho";
   hasHome?: boolean;
+  hasTokushoho?: boolean;
 }) {
   return (
     <nav className="legal-nav" aria-label={`${appName}の案内`}>
@@ -225,6 +227,11 @@ export function LegalNav({
       <Link aria-current={active === "terms" ? "page" : undefined} href={`/apps/${slug}/terms/`}>
         このアプリの利用規約
       </Link>
+      {hasTokushoho && (
+        <Link aria-current={active === "tokushoho" ? "page" : undefined} href={`/apps/${slug}/tokushoho/`}>
+          特定商取引法に基づく表示
+        </Link>
+      )}
       <Link href="/#products">AIAutoLabのアプリ一覧へ戻る</Link>
     </nav>
   );

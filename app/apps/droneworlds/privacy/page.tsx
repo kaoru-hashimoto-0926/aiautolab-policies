@@ -28,7 +28,7 @@ export default function DroneWorldsPrivacyPage() {
       />
       <section className="legal-section">
         <div className="shell legal-layout">
-          <LegalNav slug="droneworlds" appName="星めぐり" active="privacy" />
+          <LegalNav slug="droneworlds" appName="星めぐり" active="privacy" hasTokushoho />
           <article className="legal-article">
             <p className="legal-scope-label">対象アプリ: 星めぐり</p>
             <p className="legal-intro">

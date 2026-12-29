@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const app of apps) {
     if (app.slug === "build-diary" || hasDetailPage(app)) pages.push(`/apps/${app.slug}/`);
     pages.push(`/apps/${app.slug}/privacy/`, `/apps/${app.slug}/terms/`);
+    if (app.slug === "droneworlds") pages.push(`/apps/${app.slug}/tokushoho/`);
   }
   return pages.map((path) => ({ url: `${SITE_URL}${path}` }));
 }

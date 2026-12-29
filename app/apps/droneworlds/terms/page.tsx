@@ -29,7 +29,7 @@ export default function DroneWorldsTermsPage() {
       />
       <section className="legal-section">
         <div className="shell legal-layout">
-          <LegalNav slug="droneworlds" appName="星めぐり" active="terms" />
+          <LegalNav slug="droneworlds" appName="星めぐり" active="terms" hasTokushoho />
           <article className="legal-article">
             <p className="legal-scope-label">対象アプリ: 星めぐり</p>
             <p className="legal-intro">
@@ -54,6 +54,7 @@ export default function DroneWorldsTermsPage() {
             <ul>
               <li>火星、地球、月は無料で利用できます。ほかの行き先と特別な機体は、アプリ内で購入すると利用できます。</li>
               <li>購入は1回ごとの買い切りで、定期購入はありません。購入したものは、本アプリの提供が続くあいだ、追加の料金なしで利用できます。</li>
+              <li>行き先を4つ買うと、残りの行き先もすべて開きます。行き先をまとめて買えるのは、行き先をまだ1つも買っていないときだけです。</li>
               <li>価格と内容は、購入画面に表示します。</li>
               <li>支払いと払い戻しは、App Store または Google Play の手続きによります。</li>
               <li>端末を替えたときや入れ直したときは、同じストアのアカウントで「買ったものを復元」を行うと、再び利用できます。</li>
@@ -86,19 +87,7 @@ export default function DroneWorldsTermsPage() {
               <div><dt>メールアドレス</dt><dd><a href="mailto:info@aiautolab.net">info@aiautolab.net</a></dd></div>
             </dl>
             <p>個人情報の取り扱いは、<Link href="/apps/droneworlds/privacy/">星めぐりのプライバシーポリシー</Link>に定めます。</p>
-            <h2 id="tokushoho">特定商取引法に基づく表示</h2>
-            <dl>
-              <div><dt>販売業者</dt><dd>【未定】</dd></div>
-              <div><dt>住所</dt><dd>【未定】</dd></div>
-              <div><dt>電話番号</dt><dd>【未定】</dd></div>
-              <div><dt>メールアドレス</dt><dd>info@aiautolab.net</dd></div>
-              <div><dt>販売価格</dt><dd>購入画面に表示します</dd></div>
-              <div><dt>価格のほかにかかる費用</dt><dd>通信料</dd></div>
-              <div><dt>支払いの方法と時期</dt><dd>App Store または Google Play の定めによります</dd></div>
-              <div><dt>提供の時期</dt><dd>購入の手続きが終わったあと、すぐに利用できます。追加のデータが必要な場合は、ダウンロードのあとに利用できます</dd></div>
-              <div><dt>返品とキャンセル</dt><dd>デジタルの商品のため、購入後の返品はお受けしていません。払い戻しは、App Store または Google Play の手続きによります</dd></div>
-              <div><dt>動作環境</dt><dd>第3条のとおりです</dd></div>
-            </dl>
+            <p>販売業者と販売条件は、<Link href="/apps/droneworlds/tokushoho/">特定商取引法に基づく表示</Link>に示します。</p>
             <p className="updated">施行日: 【公開日】</p>
           </article>
         </div>
