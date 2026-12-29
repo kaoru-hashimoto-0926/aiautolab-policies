@@ -76,7 +76,7 @@ const canonicalApps = [
   ["takken", "宅建士"],
   ["tableclock", "TableClock"],
   ["build-diary", "Build Diary"],
-  ["droneworlds", "惑星さんぽ"],
+  ["droneworlds", "星めぐり"],
 ];
 
 for (const [slug, name] of canonicalApps) {

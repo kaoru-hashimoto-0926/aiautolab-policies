@@ -3,15 +3,15 @@ import Link from "next/link";
 import { LegalNav, PageHero } from "../../../components";
 
 const canonical = "/apps/droneworlds/terms/";
-const title = "惑星さんぽの利用規約";
+const title = "星めぐりの利用規約";
 
 // 下書き。【 】の所が決まり、公開するときに robots の指定を外す。
 export const metadata: Metadata = {
   title,
-  description: "惑星さんぽの利用条件をご案内します。",
+  description: "星めぐりの利用条件をご案内します。",
   alternates: { canonical },
   robots: { index: false, follow: false },
-  openGraph: { title, description: "惑星さんぽの利用条件をご案内します。", url: canonical },
+  openGraph: { title, description: "星めぐりの利用条件をご案内します。", url: canonical },
 };
 
 export default function DroneWorldsTermsPage() {
@@ -20,20 +20,20 @@ export default function DroneWorldsTermsPage() {
       <PageHero
         eyebrow="TERMS / APP POLICY"
         title={title}
-        lead="惑星さんぽの利用条件をご案内します。"
+        lead="星めぐりの利用条件をご案内します。"
         breadcrumbs={[
           { label: "ホーム", href: "/" },
-          { label: "惑星さんぽ", href: "/#products" },
+          { label: "星めぐり", href: "/#products" },
           { label: "利用規約" },
         ]}
       />
       <section className="legal-section">
         <div className="shell legal-layout">
-          <LegalNav slug="droneworlds" appName="惑星さんぽ" active="terms" />
+          <LegalNav slug="droneworlds" appName="星めぐり" active="terms" />
           <article className="legal-article">
-            <p className="legal-scope-label">対象アプリ: 惑星さんぽ</p>
+            <p className="legal-scope-label">対象アプリ: 星めぐり</p>
             <p className="legal-intro">
-              この利用規約（以下「本規約」）は、橋本 薫（以下「開発者」）が提供するアプリ「惑星さんぽ」（以下「本アプリ」）の利用条件を定めるものです。本アプリを利用する方は、本規約に同意したものとみなします。
+              この利用規約（以下「本規約」）は、橋本 薫（以下「開発者」）が提供するアプリ「星めぐり」（以下「本アプリ」）の利用条件を定めるものです。本アプリを利用する方は、本規約に同意したものとみなします。
             </p>
             <p className="legal-notice">
               <strong>下書き</strong>
@@ -46,13 +46,19 @@ export default function DroneWorldsTermsPage() {
             <h2>第3条（動作環境）</h2>
             <ul>
               <li>対応 OS：Android 12 以降、iOS 27 以降、iPadOS 27 以降</li>
-              <li>インターネット接続：広告の表示に必要です</li>
+              <li>インターネット接続：購入、購入の復元、追加のデータのダウンロードに必要です</li>
             </ul>
             <h2>第4条（内容の正確さ）</h2>
             <p>景色や解説は、公開された観測データや資料をもとにしていますが、ゲームとして一部を補い、または変えています。正確であることや最新であることは保証しません。</p>
-            <h2>第5条（広告）</h2>
-            <p>本アプリは Google AdMob の広告を表示します。広告の内容は第三者が提供するもので、開発者はその正確さや有用性を保証しません。不適切な広告を見つけた場合は、<a href="mailto:info@aiautolab.net">info@aiautolab.net</a> にご連絡ください。</p>
-            <p>動画広告を視聴すると、本アプリの中だけで使える特典を受け取れることがあります。視聴は任意です。特典は、現金や商品との交換も、他人への譲渡もできません。</p>
+            <h2>第5条（アプリ内の購入）</h2>
+            <ul>
+              <li>火星、地球、月は無料で利用できます。ほかの行き先と特別な機体は、アプリ内で購入すると利用できます。</li>
+              <li>購入は1回ごとの買い切りで、定期購入はありません。購入したものは、本アプリの提供が続くあいだ、追加の料金なしで利用できます。</li>
+              <li>価格と内容は、購入画面に表示します。</li>
+              <li>支払いと払い戻しは、App Store または Google Play の手続きによります。</li>
+              <li>端末を替えたときや入れ直したときは、同じストアのアカウントで「購入を復元」を行うと、再び利用できます。</li>
+              <li>未成年の方は、購入の前にも保護者の同意を得てください。</li>
+            </ul>
             <h2>第6条（知的財産権）</h2>
             <p>本アプリに関する権利は、開発者または正当な権利者に帰属します。第三者のデータ、画像、ソフトウェアには、本アプリの「クレジット」の画面に示す利用条件が適用されます。</p>
             <p>本アプリの画面を撮影した画像や動画は、個人のブログ、SNS、動画サイトなどに投稿できます。</p>
@@ -60,7 +66,7 @@ export default function DroneWorldsTermsPage() {
             <ul>
               <li>法令または公序良俗に違反する行為</li>
               <li>本アプリのプログラムやデータを、権利者の許可なく改ざん、複製、配布する行為</li>
-              <li>不正な方法で広告を表示、視聴、クリックする行為</li>
+              <li>不正な方法で、購入が必要な内容を利用する行為</li>
               <li>開発者または第三者の権利や利益を侵害する行為</li>
             </ul>
             <h2>第8条（免責と責任の範囲）</h2>
@@ -70,16 +76,29 @@ export default function DroneWorldsTermsPage() {
               <li>開発者の軽過失（重大な過失にあたらない過失）によって生じた損害について、開発者は、通常生じる直接の損害に限り責任を負います。</li>
             </ul>
             <h2>第9条（変更と終了）</h2>
-            <p>開発者は、本アプリの内容を変更し、または提供を終了することがあります。本規約を変更するときは、効力が生じる日と変更後の内容を、あらかじめ本ページに掲載します。</p>
+            <p>開発者は、本アプリの内容を変更し、または提供を終了することがあります。終了する場合は、できる限り事前にお知らせします。本規約を変更するときは、効力が生じる日と変更後の内容を、あらかじめ本ページに掲載します。</p>
             <h2>第10条（準拠法と裁判所）</h2>
             <p>本規約は日本法に準拠します。本アプリに関する紛争は、東京地方裁判所を第一審の専属的合意管轄裁判所とします。</p>
             <h2>第11条（お問い合わせ）</h2>
             <dl>
-              <div><dt>アプリ名</dt><dd>惑星さんぽ</dd></div>
+              <div><dt>アプリ名</dt><dd>星めぐり</dd></div>
               <div><dt>開発者</dt><dd>橋本 薫</dd></div>
               <div><dt>メールアドレス</dt><dd><a href="mailto:info@aiautolab.net">info@aiautolab.net</a></dd></div>
             </dl>
-            <p>個人情報の取り扱いは、<Link href="/apps/droneworlds/privacy/">惑星さんぽのプライバシーポリシー</Link>に定めます。</p>
+            <p>個人情報の取り扱いは、<Link href="/apps/droneworlds/privacy/">星めぐりのプライバシーポリシー</Link>に定めます。</p>
+            <h2 id="tokushoho">特定商取引法に基づく表示</h2>
+            <dl>
+              <div><dt>販売業者</dt><dd>【未定】</dd></div>
+              <div><dt>住所</dt><dd>【未定】</dd></div>
+              <div><dt>電話番号</dt><dd>【未定】</dd></div>
+              <div><dt>メールアドレス</dt><dd>info@aiautolab.net</dd></div>
+              <div><dt>販売価格</dt><dd>購入画面に表示します</dd></div>
+              <div><dt>価格のほかにかかる費用</dt><dd>通信料</dd></div>
+              <div><dt>支払いの方法と時期</dt><dd>App Store または Google Play の定めによります</dd></div>
+              <div><dt>提供の時期</dt><dd>購入の手続きが終わったあと、すぐに利用できます。追加のデータが必要な場合は、ダウンロードのあとに利用できます</dd></div>
+              <div><dt>返品とキャンセル</dt><dd>デジタルの商品のため、購入後の返品はお受けしていません。払い戻しは、App Store または Google Play の手続きによります</dd></div>
+              <div><dt>動作環境</dt><dd>第3条のとおりです</dd></div>
+            </dl>
             <p className="updated">施行日: 【公開日】</p>
           </article>
         </div>
