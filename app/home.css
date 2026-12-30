@@ -1,18 +1,26 @@
 /* トップページ: 言葉を大きく組み、アイコンを同じ列に並べる。色は句読点とアイコンだけに置く */
-.home { --violet-mark: #7567f5; --teal-mark: #1a9d8f; --orange-mark: #f26a21; --rule: 3px solid var(--ink); background: #fff; }
+.home { --rule: 2px solid var(--strong); color: var(--text); background: var(--paper); }
+
+/* 生成りの地に、少し和らげた墨色 */
+.tone-cream { --text: #2f3940; --strong: #2f3940; --hair: rgba(47, 57, 64, 0.28); --soft: #646b67; --learn: #7a74b0; --look: #4d8a82; --fly: #bf7549; }
+
+/* 最初の画面だけ濃い紺、下は生成り */
+.tone-navy { --text: #2f3940; --strong: #2f3940; --hair: rgba(47, 57, 64, 0.28); --soft: #646b67; }
+.tone-navy .home-hero { --strong: rgba(220, 215, 202, 0.55); --hair: rgba(220, 215, 202, 0.22); --soft: #a0a59f; --learn: #a19cce; --look: #7fb3ab; --fly: #d19a76; color: #dcd7ca; background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
+.tone-navy .home-hero img { box-shadow: 0 0 0 1px rgba(220, 215, 202, 0.16); }
 .home h1, .home h2, .home h3, .home h4, .home p { margin: 0; }
-.home h2 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.3; }
+.home h2 { font-size: clamp(1.65rem, 3.4vw, 2.5rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.3; }
 .home img { border-radius: 24%; }
-.home a:focus-visible { outline: 3px solid var(--violet-mark); outline-offset: 4px; }
+.home a:focus-visible { outline: 3px solid #7a74b0; outline-offset: 4px; }
 
 .home-hero { padding-block: 40px; }
-.home-hero h1 { border-top: var(--rule); font-weight: 900; letter-spacing: -0.05em; line-height: 1.12; }
-.home-word { display: flex; align-items: center; justify-content: space-between; padding-block: 20px; border-bottom: 1px solid var(--ink); text-decoration: none; }
-.home-word-text { font-size: clamp(2.5rem, 14vw, 10rem); white-space: nowrap; }
+.home-hero h1 { border-top: var(--rule); font-weight: 700; letter-spacing: -0.05em; line-height: 1.12; }
+.home-word { display: flex; align-items: center; justify-content: space-between; padding-block: 20px; border-bottom: 1px solid var(--hair); text-decoration: none; }
+.home-word-text { font-size: clamp(2.3rem, 12vw, 6.4rem); white-space: nowrap; }
 .home-word i { font-style: normal; }
-.word-learn i { color: var(--violet-mark); }
-.word-look i { color: var(--teal-mark); }
-.word-fly i { color: var(--orange-mark); }
+.word-learn i { color: var(--learn); }
+.word-look i { color: var(--look); }
+.word-fly i { color: var(--fly); }
 .home-word-side { display: grid; flex: none; justify-items: center; gap: 6px; }
 .home-word-side img { width: clamp(68px, 9vw, 112px); height: auto; transition: transform 0.2s ease; }
 .home-word:hover img { transform: translateY(-4px); }
@@ -26,22 +34,22 @@
 .home-more { display: inline-flex; gap: 22px; padding-block: 12px; border-bottom: var(--rule); font-weight: 800; text-decoration: none; }
 
 .home-belief { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; padding-block: 96px; }
-.home-belief p { margin-bottom: 20px; color: #59615c; }
+.home-belief p { margin-bottom: 20px; color: var(--soft); }
 
 .home-apps { padding-block: 48px 96px; }
 .home-apps > h2 { margin-bottom: 32px; }
 .home-group { display: grid; grid-template-columns: 200px 1fr; border-top: var(--rule); scroll-margin-top: 88px; }
-.home-group h3 { padding-top: 22px; font-size: 1.35rem; font-weight: 900; letter-spacing: -0.03em; }
+.home-group h3 { padding-top: 22px; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; }
 .home-group ul { margin: 0; list-style: none; }
 .home-app { display: flex; gap: 18px; padding-block: 24px; }
-.home-group li + li { border-top: 1px solid rgba(13, 23, 32, 0.2); }
+.home-group li + li { border-top: 1px solid var(--hair); }
 .home-app > img { flex: none; width: 64px; height: 64px; }
 .home-app > div { flex: 1; min-width: 0; }
 .home-app-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .home-app-head h4 { font-size: 1.08rem; font-weight: 800; line-height: 1.5; }
-.home-app-head span { flex: none; font-size: 0.75rem; font-weight: 700; color: #59615c; }
-.home-app-head .is-live { color: #167a45; }
-.home-app p { max-width: 640px; color: #59615c; font-size: 0.86rem; line-height: 1.7; }
+.home-app-head span { flex: none; font-size: 0.75rem; font-weight: 700; color: var(--soft); }
+.home-app-head .is-live { color: #3d7055; }
+.home-app p { max-width: 640px; color: var(--soft); font-size: 0.86rem; line-height: 1.7; }
 .home-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: 0.76rem; }
 .home-links a { padding-block: 5px; text-underline-offset: 4px; }
 .home-links .home-store { font-size: 0.84rem; font-weight: 800; text-decoration-thickness: 2px; }
@@ -52,8 +60,8 @@
 .home-principles { padding-block: 48px 96px; }
 .home-principles ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin: 40px 0 0; list-style: none; border-top: var(--rule); }
 .home-principles li { padding-block: 24px; }
-.home-principles h3 { font-size: 1.35rem; font-weight: 900; letter-spacing: -0.03em; }
-.home-principles p { margin-top: 10px; color: #59615c; font-size: 0.92rem; }
+.home-principles h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; }
+.home-principles p { margin-top: 10px; color: var(--soft); font-size: 0.92rem; }
 .home-contact { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; padding-block: 0 112px; }
 
 @media (max-width: 760px) {
@@ -63,22 +71,19 @@
   .home-app > img { width: 56px; height: 56px; }
   .home-app { gap: 14px; }
   .home-principles ol { grid-template-columns: 1fr; }
-  .home-principles li + li { border-top: 1px solid rgba(13, 23, 32, 0.2); }
+  .home-principles li + li { border-top: 1px solid var(--hair); }
 }
 /* パソコンの幅: 4つのアプリが最初の画面に収まる大きさにし、言葉とアイコンの間に説明を置く */
 @media (min-width: 960px) {
-  .home-hero { padding-top: 28px; }
-  .home-word { display: grid; grid-template-columns: 1fr 300px auto; gap: 32px; padding-block: 14px; font-size: clamp(4.5rem, min(9.2vw, 13.5vh), 7.5rem); }
+  .home-hero { padding-top: 44px; }
+  .home-word { display: grid; grid-template-columns: 1fr 300px auto; gap: 32px; padding-block: 14px; font-size: clamp(4rem, min(7.6vw, 12vh), 6.4rem); }
   .home-word-text { font-size: 1em; }
   .home-word-about { display: grid; gap: 4px; font-size: 0.92rem; font-weight: 500; letter-spacing: 0; line-height: 1.5; }
   .home-word-about b { font-size: 1.15rem; font-weight: 800; }
-  .home-word-about > span { color: #59615c; }
+  .home-word-about > span { color: var(--soft); }
   .home-word-side img { width: 0.9em; }
   .home-word-side small { display: none; }
   .home-dev { padding-block: 12px; }
   .home-intro { padding-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .home-word-side img { transition: none; } }
-
-/* トップだけ、共通のヘッダーを地の白にそろえる */
-body:has(.home) .site-header { background: #fff; }
