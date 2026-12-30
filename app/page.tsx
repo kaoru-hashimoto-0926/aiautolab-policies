@@ -1,224 +1,196 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ProductCard } from "./components";
-import { apps } from "./data";
+import { apps, hasDetailPage, type AppInfo } from "./data";
 import { buildHomeJsonLd } from "./site-facts";
+import "./home.css";
 
 const principles = [
   {
     number: "01",
-    title: "Useful",
     ja: "用事を軽くする",
     text: "毎日の小さな手間を見つけ、少ない操作で目的に届くツールにします。",
   },
   {
     number: "02",
-    title: "Clear",
     ja: "迷わせない",
     text: "できることを増やすだけでなく、必要な機能を見つけやすく整理します。",
   },
   {
     number: "03",
-    title: "Evolving",
     ja: "小さく育てる",
     text: "利用者の声と実際の使われ方から、意味のある改善を積み重ねます。",
   },
 ];
 
-/** トップの先頭に並べるアプリ（資格、時計、ゲーム、開発者向けから1つずつ） */
-const heroApps = [
-  { slug: "genai-passport", category: "資格" },
-  { slug: "tableclock", category: "時計" },
-  { slug: "droneworlds", category: "ゲーム" },
-  { slug: "build-diary", category: "開発者向け" },
+const bySlug = (slug: string) => apps.filter((app) => app.slug === slug);
+const shownApps = apps.filter((app) => app.status !== "準備中");
+const preparingApps = apps.filter((app) => app.status === "準備中");
+
+/** 見出しの言葉と、その言葉に当たるアプリ。アイコンは最初のアプリのものを出す */
+const words = [
+  { id: "learn", word: "学ぶも", mark: "、", category: "資格", kind: "資格の学習アプリ", apps: shownApps.filter((app) => app.kind === "learning") },
+  { id: "look", word: "眺めるも", mark: "、", category: "時計", kind: "卓上時計", apps: bySlug("tableclock") },
+  { id: "fly", word: "飛ぶも", mark: "。", category: "ゲーム", kind: "星を飛ぶゲーム", apps: bySlug("droneworlds") },
 ];
+const developer = { id: "build", category: "開発者向け", apps: bySlug("build-diary") };
+const groups = [...words, developer];
+
+function AppIcon({ app, size, priority = false }: { app: AppInfo; size: number; priority?: boolean }) {
+  return app.icon ? <Image src={app.icon} alt="" width={size} height={size} priority={priority} /> : null;
+}
+
+function AppRow({ app }: { app: AppInfo }) {
+  return (
+    <li className="home-app">
+      <AppIcon app={app} size={64} />
+      <div>
+        <div className="home-app-head">
+          <h4>{app.name}</h4>
+          <span className={app.status === "公開中" ? "is-live" : undefined}>{app.status}</span>
+        </div>
+        <p>{app.description}</p>
+        {app.releaseNote && <p>{app.releaseNote}</p>}
+        <div className="home-links" aria-label={`${app.name}のリンク`}>
+          {app.stores?.map((store) => (
+            <a className="home-store" href={store.href} key={store.href} rel="noreferrer" target="_blank">
+              {store.label} <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+          {(hasDetailPage(app) || app.slug === "build-diary") && <Link href={`/apps/${app.slug}/`}>アプリの紹介</Link>}
+          <Link href={`/apps/${app.slug}/privacy/`}>プライバシーポリシー</Link>
+          <Link href={`/apps/${app.slug}/terms/`}>利用規約</Link>
+          {app.slug === "droneworlds" && (
+            <Link href={`/apps/${app.slug}/tokushoho/`}>特定商取引法に基づく表示</Link>
+          )}
+        </div>
+      </div>
+    </li>
+  );
+}
 
 export default function Home() {
-  const liveApps = apps.filter((app) => app.status === "公開中");
-  const comingApps = apps.filter((app) => app.status === "近日公開");
-  const featuredHeroApps = heroApps.flatMap(({ slug, category }) => {
-    const app = apps.find((item) => item.slug === slug);
-    return app ? [{ app, category }] : [];
-  });
-  const preparingApps = apps.filter((app) => app.status === "準備中");
-
   // 検索エンジン・AI 向けの構造化データ（< を逃がして script の閉じタグ混入を防ぐ）
   const jsonLd = JSON.stringify(buildHomeJsonLd()).replace(/</g, "\\u003c");
 
   return (
-    <>
+    <div className="home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <section className="hero">
-        <div className="shell hero-inner">
-          <div className="hero-headline">
-            <p className="eyebrow light">APP DIRECTORY / TOKYO</p>
-            <h1>
-              <span className="phrase">学ぶも、眺めるも、</span>
-              <span className="accent">飛ぶも。</span>
-            </h1>
-          </div>
 
-          <div className="hero-grid">
-            <div className="hero-copy">
-              <p className="hero-lead">
-                資格の学習アプリ、卓上時計、星を飛ぶゲーム。
-                <br className="desktop-only" />
-                AIAutoLabがつくるモバイルアプリをまとめています。
-              </p>
-              <div className="hero-actions">
-                <Link className="button button-light" href="#products">
-                  アプリを見る <span aria-hidden="true">↓</span>
-                </Link>
-                <Link className="button button-ghost" href="/about/">
-                  私たちについて
-                </Link>
-              </div>
-            </div>
-
-            <div className="hero-stage" aria-label="AIAutoLabのプロダクト">
-              <div className="stage-label">
-                <span>STUDIO / 01</span>
-                <span>LEARN / LOOK / FLY</span>
-              </div>
-              <div className="stage-orbit orbit-one" aria-hidden="true" />
-              <div className="stage-orbit orbit-two" aria-hidden="true" />
-              <div className="hero-app-grid">
-                {featuredHeroApps.map(({ app, category }, index) => (
-                  <article className="floating-app" key={app.slug}>
-                    <span className="mini-label">{app.status === "公開中" ? "NOW AVAILABLE" : "COMING SOON"}</span>
-                    {app.icon ? (
-                      <Image
-                        src={app.icon}
-                        alt={app.shortName + "のアプリアイコン"}
-                        width={112}
-                        height={112}
-                        priority={index === 0}
-                      />
-                    ) : (
-                      <span className="hero-placeholder" aria-hidden="true">
-                        {app.shortName.slice(0, 2)}
-                      </span>
-                    )}
-                    <strong>
-                      <small>{category}</small>
-                      {app.shortName}
-                    </strong>
-                  </article>
-                ))}
-              </div>
-              <span className="focus-chip">
-                <i aria-hidden="true" /> Useful by design
+      <section className="shell home-hero">
+        <h1 aria-label="学ぶも、眺めるも、飛ぶも。">
+          {words.map(({ id, word, mark, category, kind, apps: [app, ...others] }) => (
+            <Link className={`home-word word-${id}`} href={`#${id}`} key={id} aria-label={`${category}のアプリへ`}>
+              <span className="home-word-text">
+                {word}
+                <i>{mark}</i>
               </span>
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-ticker" aria-hidden="true">
-          <div>
-            <span>UTILITY APPS</span><i /> <span>LEARNING TOOLS</span><i /> <span>MOBILE PRODUCTS</span>
-            <i /> <span>EXAM PREP</span><i /> <span>SIMPLE TOOLS</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="belief section">
-        <div className="shell belief-grid">
-          <p className="eyebrow">WHAT WE BELIEVE</p>
-          <div>
-            <h2>
-              ジャンルを問わず、
-              <br />
-              <span className="serif">ていねいにつくる。</span>
-            </h2>
-            <div className="belief-copy">
-              <p className="large-copy">AIAutoLabは、いろいろな小さなアプリをつくっています。</p>
-              <p>
-                資格の学習アプリも、卓上時計も、星を飛ぶゲームも。
-                目的に対してまっすぐ使えることを大切にしています。
-              </p>
-              <Link className="text-link" href="/about/">
-                AIAutoLabの考え方 <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="products section" id="products">
-        <span className="anchor-alias" id="apps" aria-hidden="true" />
-        <div className="shell">
-          <div className="section-title-row">
-            <div>
-              <p className="eyebrow">SELECTED PRODUCTS</p>
-              <h2>アプリ一覧</h2>
-            </div>
-            <p>
-              公開中のアプリと、
-              <br />
-              準備中のアプリ。
-            </p>
-          </div>
-
-          <div className="featured-products">
-            {[...comingApps, ...liveApps].map((app) => (
-              <ProductCard app={app} featured key={app.slug} />
-            ))}
-          </div>
-
-          <div className="preparing-header">
-            <p>IN DEVELOPMENT</p>
-            <span>{String(preparingApps.length).padStart(2, "0")} PRODUCTS</span>
-          </div>
-          <div className="product-grid">
-            {preparingApps.map((app) => (
-              <ProductCard app={app} key={app.slug} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="principles section">
-        <div className="shell">
-          <p className="eyebrow light">OUR PRINCIPLES</p>
-          <div className="principles-heading">
-            <h2>
-              つくるときに、
-              <br />
-              大切にしていること。
-            </h2>
-            <p>見た目の美しさだけでなく、日々の使いやすさと導線の短さまで設計します。</p>
-          </div>
-          <div className="principle-grid">
-            {principles.map((principle) => (
-              <article key={principle.number}>
-                <span className="principle-number">{principle.number}</span>
-                <div className="principle-symbol" aria-hidden="true">
-                  <i />
-                </div>
-                <h3>{principle.title}</h3>
-                <p className="principle-ja">{principle.ja}</p>
-                <p>{principle.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="contact-band">
-        <div className="shell contact-band-grid">
-          <p className="eyebrow">LET&apos;S TALK</p>
-          <div>
-            <h2>
-              アプリについて、
-              <br />
-              お気軽にどうぞ。
-            </h2>
-            <Link className="round-link" href="/contact/" aria-label="お問い合わせへ">
-              ↗
+              {/* パソコンの幅だけで出す説明 */}
+              <span className="home-word-about">
+                <b>{kind}</b>
+                <span>
+                  {app.shortName}
+                  {others.length > 0 && `など${others.length + 1}つ`}
+                  {app.status !== "公開中" && `（${app.status}）`}
+                </span>
+              </span>
+              <span className="home-word-side">
+                <AppIcon app={app} size={112} priority />
+                <small>{category}</small>
+              </span>
             </Link>
-          </div>
+          ))}
+        </h1>
+        {developer.apps.map((app) => (
+          <Link className="home-dev" href={`#${developer.id}`} key={app.slug}>
+            <AppIcon app={app} size={48} />
+            <span>
+              <small>{developer.category}</small>
+              {app.shortName}
+            </span>
+            <em>{app.status}</em>
+          </Link>
+        ))}
+        <div className="home-intro">
+          <p>
+            資格の学習アプリ、卓上時計、星を飛ぶゲーム。
+            <br />
+            AIAutoLabがつくるモバイルアプリです。
+          </p>
+          <Link className="home-more" href="#products">
+            アプリを見る <span aria-hidden="true">↓</span>
+          </Link>
         </div>
       </section>
-    </>
+
+      <section className="shell home-belief">
+        <h2>
+          ジャンルを問わず、
+          <br />
+          ていねいにつくる。
+        </h2>
+        <div>
+          <p>資格の学習アプリも、卓上時計も、星を飛ぶゲームも。目的に対してまっすぐ使えることを大切にしています。</p>
+          <Link className="home-more" href="/about/">
+            AIAutoLabの考え方 <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="shell home-apps" id="products">
+        <span className="anchor-alias" id="apps" aria-hidden="true" />
+        <h2>アプリ一覧</h2>
+        {groups.map((group) => (
+          <div className="home-group" id={group.id} key={group.id}>
+            <h3>{group.category}</h3>
+            <ul>
+              {group.apps.map((app) => (
+                <AppRow app={app} key={app.slug} />
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div className="home-group">
+          <h3>準備中</h3>
+          <ul className="home-preparing">
+            {preparingApps.map((app) => (
+              <li key={app.slug}>
+                <strong>{app.name}</strong>
+                <span className="home-links">
+                  <Link href={`/apps/${app.slug}/privacy/`}>プライバシーポリシー</Link>
+                  <Link href={`/apps/${app.slug}/terms/`}>利用規約</Link>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="shell home-principles">
+        <h2>
+          つくるときに、
+          <br />
+          大切にしていること。
+        </h2>
+        <ol>
+          {principles.map((principle) => (
+            <li key={principle.number}>
+              <h3>{principle.ja}</h3>
+              <p>{principle.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="shell home-contact">
+        <h2>
+          アプリについて、
+          <br />
+          お気軽にどうぞ。
+        </h2>
+        <Link className="home-more" href="/contact/">
+          お問い合わせ <span aria-hidden="true">↗</span>
+        </Link>
+      </section>
+    </div>
   );
 }

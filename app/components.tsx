@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { hasDetailPage, type AppInfo } from "./data";
+import type { AppInfo } from "./data";
 
 export type BreadcrumbItem = {
   label: string;
@@ -174,10 +174,6 @@ export function StaticRedirect({ href, label }: { href: string; label: string })
   );
 }
 
-export function Status({ value }: { value: AppInfo["status"] }) {
-  return <span className={`status ${value === "公開中" ? "is-live" : ""}`}>{value}</span>;
-}
-
 export function ProductVisual({
   app,
   size = "card",
@@ -199,38 +195,6 @@ export function ProductVisual({
         </>
       )}
     </div>
-  );
-}
-
-export function ProductCard({ app, featured = false }: { app: AppInfo; featured?: boolean }) {
-  return (
-    <article className={`product-card ${featured ? "featured-card" : ""}`}>
-      <div className="card-meta">
-        <p>{app.eyebrow}</p>
-        <Status value={app.status} />
-      </div>
-      <ProductVisual app={app} />
-      <div className="card-copy">
-        <h3>{app.name}</h3>
-        <p>{app.description}</p>
-        {app.releaseNote && <p className="release-note">{app.releaseNote}</p>}
-        <div className="card-actions" aria-label={`${app.name}のリンク`}>
-          {app.stores?.map((store) => (
-            <a className="store-link" href={store.href} key={store.href} rel="noreferrer" target="_blank">
-              {store.label} <span aria-hidden="true">↗</span>
-            </a>
-          ))}
-          <div className="policy-links">
-            {hasDetailPage(app) && <Link href={`/apps/${app.slug}/`}>アプリの紹介</Link>}
-            <Link href={`/apps/${app.slug}/privacy/`}>プライバシーポリシー</Link>
-            <Link href={`/apps/${app.slug}/terms/`}>利用規約</Link>
-            {app.slug === "droneworlds" && (
-              <Link href={`/apps/${app.slug}/tokushoho/`}>特定商取引法に基づく表示</Link>
-            )}
-          </div>
-        </div>
-      </div>
-    </article>
   );
 }
 
