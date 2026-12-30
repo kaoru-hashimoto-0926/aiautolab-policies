@@ -2429,8 +2429,8 @@
     position: relative;
     z-index: 2;
     display: grid;
-    width: 100%;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100%, 400px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
 
@@ -2484,6 +2484,13 @@
     line-height: 1.5;
   }
 
+  .hero-app-grid small {
+    display: block;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+
   .hero-stage .focus-chip {
     top: auto;
     bottom: 22px;
@@ -2509,7 +2516,7 @@
     .hero-stage {
       min-height: 300px;
       margin: 0;
-      padding-block: 36px 66px;
+      padding-block: 36px 84px;
       transform: none;
     }
 
@@ -2520,6 +2527,11 @@
     .hero-app-grid .floating-app {
       padding: 10px;
       border-radius: 18px;
+    }
+
+    .hero-app-grid img {
+      width: min(100%, 84px);
+      height: auto;
     }
 
     .hero-app-grid .mini-label {
