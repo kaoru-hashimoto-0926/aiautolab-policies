@@ -44,7 +44,11 @@ export default function DroneWorldsPrivacyPage() {
             <h2>2. 購入の情報</h2>
             <p>アプリ内の購入は、App Store または Google Play が処理します。購入の履歴は各ストアに残り、取り扱いは各ストアの定めに従います。</p>
             <p>開発者は、カード番号などの支払い情報を受け取りません。売上の集計や、払い戻しなどの対応に必要な注文の情報を、各ストアから受け取ることがあります。</p>
-            <p>購入の処理に必要な情報は、端末と Apple または Google の間でやり取りされます。開発者のサーバーには送信しません。</p>
+            <p>購入の処理に必要な情報は、次の仕組みを通じて、端末と Apple または Google の間でやり取りされます。開発者のサーバーには送信しません。</p>
+            <ul>
+              <li>iPhone・iPad 版: Apple の StoreKit</li>
+              <li>Android 版: Google の Google Play Billing Library。この部品は、購入の処理に加えて、部品の動作の記録（診断情報）を Google へ送ることがあります。</li>
+            </ul>
             <ul className="external-document-links">
               <li>
                 <a href="https://www.apple.com/legal/privacy/" rel="noreferrer" target="_blank">Apple のプライバシーポリシー（外部サイト） <span aria-hidden="true">↗</span></a>
@@ -68,7 +72,7 @@ export default function DroneWorldsPrivacyPage() {
               <div><dt>メールアドレス</dt><dd><a href="mailto:info@aiautolab.net">info@aiautolab.net</a></dd></div>
             </dl>
             <p>所在地は、<Link href="/apps/droneworlds/tokushoho/">特定商取引法に基づく表示</Link>に示します。開発者の氏名は、ご請求があれば、遅滞なく電子メールでお知らせします。</p>
-            <p className="updated">施行日: 2026年12月30日</p>
+            <p className="updated">施行日: 2026年12月30日　最終更新日: 2026年12月31日</p>
           </article>
         </div>
       </section>
