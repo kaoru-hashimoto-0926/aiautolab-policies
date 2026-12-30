@@ -28,9 +28,9 @@ const preparingApps = apps.filter((app) => app.status === "準備中");
 
 /** 見出しの言葉と、その言葉に当たるアプリ。アイコンは最初のアプリのものを出す */
 const words = [
-  { id: "learn", word: "学ぶも", mark: "、", category: "資格", apps: shownApps.filter((app) => app.kind === "learning") },
-  { id: "look", word: "眺めるも", mark: "、", category: "時計", apps: bySlug("tableclock") },
-  { id: "fly", word: "飛ぶも", mark: "。", category: "ゲーム", apps: bySlug("droneworlds") },
+  { id: "learn", word: "学ぶも", mark: "、", category: "資格", kind: "資格の学習アプリ", apps: shownApps.filter((app) => app.kind === "learning") },
+  { id: "look", word: "眺めるも", mark: "、", category: "時計", kind: "卓上時計", apps: bySlug("tableclock") },
+  { id: "fly", word: "飛ぶも", mark: "。", category: "ゲーム", kind: "星を飛ぶゲーム", apps: bySlug("droneworlds") },
 ];
 const developer = { id: "build", category: "開発者向け", apps: bySlug("build-diary") };
 const groups = [...words, developer];
@@ -78,11 +78,20 @@ export default function Home() {
 
       <section className="shell home-hero">
         <h1 aria-label="学ぶも、眺めるも、飛ぶも。">
-          {words.map(({ id, word, mark, category, apps: [app] }) => (
+          {words.map(({ id, word, mark, category, kind, apps: [app, ...others] }) => (
             <Link className={`home-word word-${id}`} href={`#${id}`} key={id} aria-label={`${category}のアプリへ`}>
               <span className="home-word-text">
                 {word}
                 <i>{mark}</i>
+              </span>
+              {/* パソコンの幅だけで出す説明 */}
+              <span className="home-word-about">
+                <b>{kind}</b>
+                <span>
+                  {app.shortName}
+                  {others.length > 0 && `など${others.length + 1}つ`}
+                  {app.status !== "公開中" && `（${app.status}）`}
+                </span>
               </span>
               <span className="home-word-side">
                 <AppIcon app={app} size={112} priority />

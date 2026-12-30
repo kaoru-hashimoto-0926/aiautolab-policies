@@ -17,6 +17,7 @@
 .home-word-side img { width: clamp(68px, 9vw, 112px); height: auto; transition: transform 0.2s ease; }
 .home-word:hover img { transform: translateY(-4px); }
 .home-word-side small { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
+.home-word-about { display: none; }
 .home-dev { display: flex; align-items: center; gap: 14px; padding-block: 16px; border-bottom: var(--rule); font-weight: 800; line-height: 1.35; text-decoration: none; }
 .home-dev > span { flex: 1; }
 .home-dev small { display: block; font-size: 0.75rem; font-weight: 600; }
@@ -63,6 +64,19 @@
   .home-app { gap: 14px; }
   .home-principles ol { grid-template-columns: 1fr; }
   .home-principles li + li { border-top: 1px solid rgba(13, 23, 32, 0.2); }
+}
+/* パソコンの幅: 4つのアプリが最初の画面に収まる大きさにし、言葉とアイコンの間に説明を置く */
+@media (min-width: 960px) {
+  .home-hero { padding-top: 28px; }
+  .home-word { display: grid; grid-template-columns: 1fr 300px auto; gap: 32px; padding-block: 14px; font-size: clamp(4.5rem, min(9.2vw, 13.5vh), 7.5rem); }
+  .home-word-text { font-size: 1em; }
+  .home-word-about { display: grid; gap: 4px; font-size: 0.92rem; font-weight: 500; letter-spacing: 0; line-height: 1.5; }
+  .home-word-about b { font-size: 1.15rem; font-weight: 800; }
+  .home-word-about > span { color: #59615c; }
+  .home-word-side img { width: 0.9em; }
+  .home-word-side small { display: none; }
+  .home-dev { padding-block: 12px; }
+  .home-intro { padding-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .home-word-side img { transition: none; } }
 
