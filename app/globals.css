@@ -2516,7 +2516,7 @@
     .hero-stage {
       min-height: 300px;
       margin: 0;
-      padding-block: 36px 66px;
+      padding-block: 36px 84px;
       transform: none;
     }
 
@@ -2531,6 +2531,7 @@
 
     .hero-app-grid img {
       width: min(100%, 84px);
+      height: auto;
     }
 
     .hero-app-grid .mini-label {
