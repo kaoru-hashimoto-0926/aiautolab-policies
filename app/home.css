@@ -8,7 +8,7 @@
 .home-hero { padding-block: 40px; }
 .home-hero h1 { border-top: var(--rule); font-weight: 900; letter-spacing: -0.05em; line-height: 1.12; }
 .home-word { display: flex; align-items: center; justify-content: space-between; padding-block: 20px; border-bottom: 1px solid var(--ink); text-decoration: none; }
-.home-word-text { font-size: clamp(3.5rem, 13vw, 10rem); white-space: nowrap; }
+.home-word-text { font-size: clamp(2.5rem, 14vw, 10rem); white-space: nowrap; }
 .home-word i { font-style: normal; }
 .word-learn i { color: var(--violet-mark); }
 .word-look i { color: var(--teal-mark); }
