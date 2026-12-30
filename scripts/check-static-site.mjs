@@ -76,10 +76,12 @@ const canonicalApps = [
   ["takken", "宅建士"],
   ["tableclock", "TableClock"],
   ["build-diary", "Build Diary"],
+  ["droneworlds", "星めぐり"],
 ];
 
 for (const [slug, name] of canonicalApps) {
-  for (const type of ["privacy", "terms"]) {
+  const types = slug === "droneworlds" ? ["privacy", "terms", "tokushoho"] : ["privacy", "terms"];
+  for (const type of types) {
     const file = path.join(root, "apps", slug, type, "index.html");
     const html = cache.get(file);
     if (!html?.includes(name)) errors.push(`/apps/${slug}/${type}/: title・見出しに対象アプリ名がありません`);

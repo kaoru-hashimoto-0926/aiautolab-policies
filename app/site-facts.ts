@@ -9,6 +9,9 @@ export const CONTACT_EMAIL = "info@aiautolab.net";
 /** 公開中のアプリ（構造化データ・llms.txt に載せる対象） */
 export const liveApps = apps.filter((app) => app.status === "公開中");
 
+/** 近日公開のアプリ */
+export const comingApps = apps.filter((app) => app.status === "近日公開");
+
 /** 準備中のアプリ */
 export const preparingApps = apps.filter((app) => app.status === "準備中");
 
@@ -168,6 +171,13 @@ export function buildLlmsTxt() {
       const store = app.stores?.[0]?.href;
       lines.push(`- [${app.name}](${store ?? `${SITE_URL}/#products`}): ${app.description}（${app.platforms}）`);
     }
+    lines.push("");
+  }
+
+  if (comingApps.length) {
+    lines.push("## 近日公開のアプリ");
+    lines.push("");
+    for (const app of comingApps) lines.push(`- ${app.name}: ${app.description}（${app.platforms}）`);
     lines.push("");
   }
 
