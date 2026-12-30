@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { AppInfo } from "./data";
+import { FooterLead } from "./footer-lead";
 
 export type BreadcrumbItem = {
   label: string;
@@ -61,18 +62,40 @@ export function Footer() {
     <footer className="site-footer">
       <div className="shell footer-top">
         <div>
-          <p className="footer-kicker">LEARN, LOOK, FLY.</p>
-          <p className="footer-statement">
-            <FooterText
-              ja={
-                <>
-                  小さなスタジオの、<br />
-                  いろいろなアプリ。
-                </>
-              }
-              en="Many kinds of apps from a small studio."
-            />
-          </p>
+          <FooterLead
+            current={
+              <>
+                  <p className="footer-kicker">LEARN, LOOK, FLY.</p>
+                  <p className="footer-statement">
+                    <FooterText
+                      ja={
+                        <>
+                          小さなスタジオの、<br />
+                          いろいろなアプリ。
+                        </>
+                      }
+                      en="Many kinds of apps from a small studio."
+                    />
+                  </p>
+              </>
+            }
+            reviewed={
+              <>
+                  <p className="footer-kicker">USEFUL APPS.</p>
+                  <p className="footer-statement">
+                    <FooterText
+                      ja={
+                        <>
+                          日常の用事を、<br />
+                          もう少し軽やかに。
+                        </>
+                      }
+                      en="Many kinds of apps from a small studio."
+                    />
+                  </p>
+              </>
+            }
+          />
         </div>
         <div className="footer-nav">
           <div>
