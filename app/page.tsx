@@ -73,7 +73,7 @@ export default function Home() {
   const jsonLd = JSON.stringify(buildHomeJsonLd()).replace(/</g, "\\u003c");
 
   return (
-    <div className="home tone-navy">
+    <div className="home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <section className="shell home-hero">

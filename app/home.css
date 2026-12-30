@@ -1,13 +1,9 @@
 /* トップページ: 言葉を大きく組み、アイコンを同じ列に並べる。色は句読点とアイコンだけに置く */
-.home { --rule: 2px solid var(--strong); color: var(--text); background: var(--paper); }
-
-/* 生成りの地に、少し和らげた墨色 */
-.tone-cream { --text: #2f3940; --strong: #2f3940; --hair: rgba(47, 57, 64, 0.28); --soft: #646b67; --learn: #7a74b0; --look: #4d8a82; --fly: #bf7549; }
+.home { --text: #2f3940; --strong: #2f3940; --hair: rgba(47, 57, 64, 0.28); --soft: #646b67; --rule: 2px solid var(--strong); color: var(--text); background: var(--paper); }
 
 /* 最初の画面だけ濃い紺、下は生成り */
-.tone-navy { --text: #2f3940; --strong: #2f3940; --hair: rgba(47, 57, 64, 0.28); --soft: #646b67; }
-.tone-navy .home-hero { --strong: rgba(220, 215, 202, 0.55); --hair: rgba(220, 215, 202, 0.22); --soft: #a0a59f; --learn: #a19cce; --look: #7fb3ab; --fly: #d19a76; color: #dcd7ca; background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
-.tone-navy .home-hero img { box-shadow: 0 0 0 1px rgba(220, 215, 202, 0.16); }
+.home-hero { --strong: rgba(220, 215, 202, 0.55); --hair: rgba(220, 215, 202, 0.22); --soft: #a0a59f; --learn: #a19cce; --look: #7fb3ab; --fly: #d19a76; color: #dcd7ca; background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
+.home-hero img { box-shadow: 0 0 0 1px rgba(220, 215, 202, 0.16); }
 .home h1, .home h2, .home h3, .home h4, .home p { margin: 0; }
 .home h2 { font-size: clamp(1.65rem, 3.4vw, 2.5rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.3; }
 .home img { border-radius: 24%; }
