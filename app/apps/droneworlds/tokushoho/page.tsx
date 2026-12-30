@@ -46,7 +46,7 @@ export default function DroneWorldsTokushohoPage() {
               <div><dt>電話番号</dt><dd>ご請求があれば、遅滞なく電子メールで開示します。下のメールアドレスへご連絡ください</dd></div>
               <div><dt>メールアドレス</dt><dd><a href="mailto:info@aiautolab.net">info@aiautolab.net</a></dd></div>
             </dl>
-            <p>App Store と Google Play に表示される販売元やデベロッパの名前は、このページの表示と異なることがあります。本アプリについてのお問い合わせは、上のメールアドレスで受け付けます。</p>
+            <p>Google Play に表示されるデベロッパの名前「AI自動化研究所」は、同じ事業者の屋号です。App Store に表示される販売元の名前は、このページの表示と異なることがあります。本アプリについてのお問い合わせは、上のメールアドレスで受け付けます。</p>
             <h2>販売条件</h2>
             <dl>
               <div><dt>販売価格</dt><dd>アプリの購入画面に、消費税を含む価格を表示します</dd></div>
