@@ -591,7 +591,7 @@ export const apps: AppInfo[] = [
     name: "Build Diary",
     shortName: "Build Diary",
     eyebrow: "DEVELOPER TOOL",
-    status: "準備中",
+    status: "近日公開",
     description: "ダウンロード数・売上・広告収益・ユーザー数を、ひとつの画面で確認できる個人開発者向けアプリ。",
     longDescription:
       "Google Play Console、App Store Connect、AdMob、Google アナリティクス（Firebase）から、自分のアプリの数字を読み取り専用でまとめて表示する、個人でアプリを作っている人のためのアプリです。",

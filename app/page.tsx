@@ -25,11 +25,21 @@ const principles = [
   },
 ];
 
+/** トップの先頭に並べるアプリ（資格、時計、ゲーム、開発者向けから1つずつ） */
+const heroApps = [
+  { slug: "genai-passport", category: "資格" },
+  { slug: "tableclock", category: "時計" },
+  { slug: "droneworlds", category: "ゲーム" },
+  { slug: "build-diary", category: "開発者向け" },
+];
+
 export default function Home() {
   const liveApps = apps.filter((app) => app.status === "公開中");
   const comingApps = apps.filter((app) => app.status === "近日公開");
-  const utilityApps = liveApps.filter((app) => app.kind === "utility");
-  const featuredHeroApps = [...comingApps, ...utilityApps, ...liveApps.filter((app) => app.kind !== "utility")].slice(0, 3);
+  const featuredHeroApps = heroApps.flatMap(({ slug, category }) => {
+    const app = apps.find((item) => item.slug === slug);
+    return app ? [{ app, category }] : [];
+  });
   const preparingApps = apps.filter((app) => app.status === "準備中");
 
   // 検索エンジン・AI 向けの構造化データ（< を逃がして script の閉じタグ混入を防ぐ）
@@ -73,7 +83,7 @@ export default function Home() {
               <div className="stage-orbit orbit-one" aria-hidden="true" />
               <div className="stage-orbit orbit-two" aria-hidden="true" />
               <div className="hero-app-grid">
-                {featuredHeroApps.map((app, index) => (
+                {featuredHeroApps.map(({ app, category }, index) => (
                   <article className="floating-app" key={app.slug}>
                     <span className="mini-label">{app.status === "公開中" ? "NOW AVAILABLE" : "COMING SOON"}</span>
                     {app.icon ? (
@@ -89,7 +99,10 @@ export default function Home() {
                         {app.shortName.slice(0, 2)}
                       </span>
                     )}
-                    <strong>{app.shortName}</strong>
+                    <strong>
+                      <small>{category}</small>
+                      {app.shortName}
+                    </strong>
                   </article>
                 ))}
               </div>
