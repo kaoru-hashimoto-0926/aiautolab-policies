@@ -1565,8 +1565,8 @@
     justify-content: center;
   }
 
-  /* 幅の広い表は、画面を広げずに表の中で横に送る */
-  .legal-layout > * {
+  /* 幅の広い表は、画面を広げずに表の中で横に送る（Build Diary は審査に出した時の表示を保つため除く） */
+  .legal-layout:not(:has(a[href^="/apps/build-diary/"])) > * {
     min-width: 0;
   }
 
