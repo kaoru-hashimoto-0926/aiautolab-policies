@@ -5,12 +5,10 @@ import { LegalNav, PageHero } from "../../../components";
 const canonical = "/apps/droneworlds/terms/";
 const title = "星めぐりの利用規約";
 
-// 下書き。【 】の所が決まり、公開するときに robots の指定を外す。
 export const metadata: Metadata = {
   title,
   description: "星めぐりの利用条件をご案内します。",
   alternates: { canonical },
-  robots: { index: false, follow: false },
   openGraph: { title, description: "星めぐりの利用条件をご案内します。", url: canonical },
 };
 
@@ -34,10 +32,6 @@ export default function DroneWorldsTermsPage() {
             <p className="legal-scope-label">対象アプリ: 星めぐり</p>
             <p className="legal-intro">
               この利用規約（以下「本規約」）は、橋本 薫（以下「開発者」）が提供するアプリ「星めぐり」（以下「本アプリ」）の利用条件を定めるものです。本アプリを利用する方は、本規約に同意したものとみなします。
-            </p>
-            <p className="legal-notice">
-              <strong>下書き</strong>
-              このページは公開前の下書きです。【 】は未定の所です。
             </p>
             <h2>第1条（アプリの概要）</h2>
             <p>本アプリは、実際の観測データなどをもとに再現した火星などの景色の中を、ドローンなどの機体で飛ぶゲームです。NASA その他の宇宙機関や研究機関が提供、後援、承認するものではありません。</p>
@@ -87,7 +81,7 @@ export default function DroneWorldsTermsPage() {
             </dl>
             <p>個人情報の取り扱いは、<Link href="/apps/droneworlds/privacy/">星めぐりのプライバシーポリシー</Link>に定めます。</p>
             <p>販売業者と販売条件は、<Link href="/apps/droneworlds/tokushoho/">特定商取引法に基づく表示</Link>に示します。</p>
-            <p className="updated">施行日: 【公開日】</p>
+            <p className="updated">施行日: 2026年12月30日</p>
           </article>
         </div>
       </section>

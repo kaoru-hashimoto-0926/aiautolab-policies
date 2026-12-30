@@ -5,12 +5,10 @@ import { LegalNav, PageHero } from "../../../components";
 const canonical = "/apps/droneworlds/privacy/";
 const title = "星めぐりのプライバシーポリシー";
 
-// 下書き。【 】の所が決まり、公開するときに robots の指定を外す。
 export const metadata: Metadata = {
   title,
   description: "星めぐりにおける情報の取り扱いについてご案内します。",
   alternates: { canonical },
-  robots: { index: false, follow: false },
   openGraph: { title, description: "星めぐりにおける情報の取り扱いについてご案内します。", url: canonical },
 };
 
@@ -35,10 +33,6 @@ export default function DroneWorldsPrivacyPage() {
             <p className="legal-intro">
               橋本 薫（以下「開発者」）は、Android・iOS 向けアプリ「星めぐり」（以下「本アプリ」）における利用者の情報の取り扱いを、以下のとおり定めます。
             </p>
-            <p className="legal-notice">
-              <strong>下書き</strong>
-              このページは公開前の下書きです。【 】は未定の所です。
-            </p>
             <h2>1. 本アプリの中の情報</h2>
             <ul>
               <li>アカウントの作成やログインの機能はなく、氏名やメールアドレスの入力も求めません。</li>
@@ -50,7 +44,7 @@ export default function DroneWorldsPrivacyPage() {
             <h2>2. 購入の情報</h2>
             <p>アプリ内の購入は、App Store または Google Play が処理します。購入の履歴は各ストアに残り、取り扱いは各ストアの定めに従います。</p>
             <p>開発者は、カード番号などの支払い情報を受け取りません。売上の集計や、払い戻しなどの対応に必要な注文の情報を、各ストアから受け取ることがあります。</p>
-            <p>【課金の部品が送信する情報：組み込んだあとに確認して書く】</p>
+            <p>購入の処理に必要な情報は、端末と Apple または Google の間でやり取りされます。開発者のサーバーには送信しません。</p>
             <ul className="external-document-links">
               <li>
                 <a href="https://www.apple.com/legal/privacy/" rel="noreferrer" target="_blank">Apple のプライバシーポリシー（外部サイト） <span aria-hidden="true">↗</span></a>
@@ -74,7 +68,7 @@ export default function DroneWorldsPrivacyPage() {
               <div><dt>メールアドレス</dt><dd><a href="mailto:info@aiautolab.net">info@aiautolab.net</a></dd></div>
             </dl>
             <p>所在地は、<Link href="/apps/droneworlds/tokushoho/">特定商取引法に基づく表示</Link>に示します。開発者の氏名は、ご請求があれば、遅滞なく電子メールでお知らせします。</p>
-            <p className="updated">施行日: 【公開日】</p>
+            <p className="updated">施行日: 2026年12月30日</p>
           </article>
         </div>
       </section>

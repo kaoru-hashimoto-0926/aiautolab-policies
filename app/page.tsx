@@ -27,8 +27,9 @@ const principles = [
 
 export default function Home() {
   const liveApps = apps.filter((app) => app.status === "公開中");
+  const comingApps = apps.filter((app) => app.status === "近日公開");
   const utilityApps = liveApps.filter((app) => app.kind === "utility");
-  const featuredHeroApps = [...utilityApps, ...liveApps.filter((app) => app.kind !== "utility")].slice(0, 3);
+  const featuredHeroApps = [...comingApps, ...utilityApps, ...liveApps.filter((app) => app.kind !== "utility")].slice(0, 3);
   const preparingApps = apps.filter((app) => app.status === "準備中");
 
   // 検索エンジン・AI 向けの構造化データ（< を逃がして script の閉じタグ混入を防ぐ）
@@ -74,7 +75,7 @@ export default function Home() {
               <div className="hero-app-grid">
                 {featuredHeroApps.map((app, index) => (
                   <article className="floating-app" key={app.slug}>
-                    <span className="mini-label">{app.status === "公開中" ? "NOW AVAILABLE" : "IN DEVELOPMENT"}</span>
+                    <span className="mini-label">{app.status === "公開中" ? "NOW AVAILABLE" : "COMING SOON"}</span>
                     {app.icon ? (
                       <Image
                         src={app.icon}
@@ -146,7 +147,7 @@ export default function Home() {
           </div>
 
           <div className="featured-products">
-            {liveApps.map((app) => (
+            {[...comingApps, ...liveApps].map((app) => (
               <ProductCard app={app} featured key={app.slug} />
             ))}
           </div>

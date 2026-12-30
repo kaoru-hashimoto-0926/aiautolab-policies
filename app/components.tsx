@@ -193,6 +193,9 @@ export function ProductCard({ app, featured = false }: { app: AppInfo; featured?
             {hasDetailPage(app) && <Link href={`/apps/${app.slug}/`}>アプリの紹介</Link>}
             <Link href={`/apps/${app.slug}/privacy/`}>プライバシーポリシー</Link>
             <Link href={`/apps/${app.slug}/terms/`}>利用規約</Link>
+            {app.slug === "droneworlds" && (
+              <Link href={`/apps/${app.slug}/tokushoho/`}>特定商取引法に基づく表示</Link>
+            )}
           </div>
         </div>
       </div>

@@ -6,13 +6,11 @@ const canonical = "/apps/droneworlds/tokushoho/";
 const title = "星めぐりの特定商取引法に基づく表示";
 const description = "星めぐりのアプリ内の購入について、販売業者と販売条件をご案内します。";
 
-// 下書き。公開するときに robots の指定と「下書き」の表示を外す。
 // 氏名と電話番号の省略は、請求に遅滞なく応じる旨の表示と、実際に応じる体制が条件（特定商取引法第11条ただし書）。
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical },
-  robots: { index: false, follow: false },
   openGraph: { title, description, url: canonical },
 };
 
@@ -34,10 +32,6 @@ export default function DroneWorldsTokushohoPage() {
           <LegalNav slug="droneworlds" appName="星めぐり" active="tokushoho" hasTokushoho />
           <article className="legal-article">
             <p className="legal-scope-label">対象アプリ: 星めぐり</p>
-            <p className="legal-notice">
-              <strong>下書き</strong>
-              このページは公開前の下書きです。
-            </p>
             <h2>販売業者</h2>
             <dl>
               <div><dt>販売業者</dt><dd>AIAutoLab（個人事業、運営者の活動名: 橋本 薫）</dd></div>

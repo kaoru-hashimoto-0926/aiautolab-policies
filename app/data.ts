@@ -3,7 +3,7 @@ export type AppInfo = {
   name: string;
   shortName: string;
   eyebrow: string;
-  status: "公開中" | "準備中";
+  status: "公開中" | "近日公開" | "準備中";
   description: string;
   longDescription: string;
   platforms: string;
@@ -642,11 +642,12 @@ export const apps: AppInfo[] = [
     name: "星めぐり",
     shortName: "星めぐり",
     eyebrow: "GAME",
-    status: "準備中",
+    status: "近日公開",
     description: "実際の観測データをもとにした火星、地球、月などの景色の中を、自由に飛べる散策ゲーム。",
     longDescription:
       "実際の観測データをもとに再現した火星、地球、月などの景色の中を、ドローンなどの機体で自由に飛び回り、その場所について知ることができるゲームです。",
     platforms: "Android・iOS",
+    icon: "/assets/images/droneworlds.png",
     accent: "orange",
     kind: "utility",
     legalName: "星めぐり",
