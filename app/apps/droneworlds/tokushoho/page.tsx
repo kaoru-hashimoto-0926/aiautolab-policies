@@ -7,7 +7,7 @@ const title = "星めぐりの特定商取引法に基づく表示";
 const description = "星めぐりのアプリ内の購入について、販売業者と販売条件をご案内します。";
 
 // 下書き。公開するときに robots の指定と「下書き」の表示を外す。
-// 電話番号の省略は、請求に遅滞なく応じる旨の表示と、実際に応じる体制が条件（特定商取引法第11条ただし書）。
+// 氏名と電話番号の省略は、請求に遅滞なく応じる旨の表示と、実際に応じる体制が条件（特定商取引法第11条ただし書）。
 export const metadata: Metadata = {
   title,
   description,
@@ -40,12 +40,13 @@ export default function DroneWorldsTokushohoPage() {
             </p>
             <h2>販売業者</h2>
             <dl>
-              <div><dt>販売業者</dt><dd>橋本 薫（屋号: AIAutoLab）</dd></div>
+              <div><dt>販売業者</dt><dd>AIAutoLab（個人事業、運営者の活動名: 橋本 薫）</dd></div>
+              <div><dt>氏名</dt><dd>ご請求があれば、遅滞なく電子メールで開示します。下のメールアドレスへご連絡ください</dd></div>
               <div><dt>所在地</dt><dd>〒101-0051 東京都千代田区神田神保町3丁目11番6号 神保町ビル10階</dd></div>
               <div><dt>電話番号</dt><dd>ご請求があれば、遅滞なく電子メールで開示します。下のメールアドレスへご連絡ください</dd></div>
               <div><dt>メールアドレス</dt><dd><a href="mailto:info@aiautolab.net">info@aiautolab.net</a></dd></div>
             </dl>
-            <p>App Store と Google Play に表示される販売元やデベロッパの名前は、ストアのアカウントの名義のため、上の販売業者と異なります。本アプリについてのお問い合わせは、上のメールアドレスで受け付けます。</p>
+            <p>App Store と Google Play に表示される販売元やデベロッパの名前は、このページの表示と異なることがあります。本アプリについてのお問い合わせは、上のメールアドレスで受け付けます。</p>
             <h2>販売条件</h2>
             <dl>
               <div><dt>販売価格</dt><dd>アプリの購入画面に、消費税を含む価格を表示します</dd></div>

@@ -70,10 +70,10 @@ export default function DroneWorldsPrivacyPage() {
             <h2>7. お問い合わせ</h2>
             <dl>
               <div><dt>アプリ名</dt><dd>星めぐり</dd></div>
-              <div><dt>開発者</dt><dd>橋本 薫</dd></div>
+              <div><dt>開発者</dt><dd>橋本 薫（活動名、屋号: AIAutoLab）</dd></div>
               <div><dt>メールアドレス</dt><dd><a href="mailto:info@aiautolab.net">info@aiautolab.net</a></dd></div>
             </dl>
-            <p>所在地は、<Link href="/apps/droneworlds/tokushoho/">特定商取引法に基づく表示</Link>に示します。</p>
+            <p>所在地は、<Link href="/apps/droneworlds/tokushoho/">特定商取引法に基づく表示</Link>に示します。開発者の氏名は、ご請求があれば、遅滞なく電子メールでお知らせします。</p>
             <p className="updated">施行日: 【公開日】</p>
           </article>
         </div>

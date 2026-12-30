@@ -82,7 +82,7 @@ export default function DroneWorldsTermsPage() {
             <h2>第11条（お問い合わせ）</h2>
             <dl>
               <div><dt>アプリ名</dt><dd>星めぐり</dd></div>
-              <div><dt>開発者</dt><dd>橋本 薫</dd></div>
+              <div><dt>開発者</dt><dd>橋本 薫（活動名、屋号: AIAutoLab）</dd></div>
               <div><dt>メールアドレス</dt><dd><a href="mailto:info@aiautolab.net">info@aiautolab.net</a></dd></div>
             </dl>
             <p>個人情報の取り扱いは、<Link href="/apps/droneworlds/privacy/">星めぐりのプライバシーポリシー</Link>に定めます。</p>
