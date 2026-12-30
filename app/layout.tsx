@@ -38,7 +38,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja">
+    // 法務ページは描画前に lang などを書き換えるので、差の警告を止める（legal-language.tsx）
+    <html lang="ja" suppressHydrationWarning>
       <body className={notoSansJp.variable}>
         <a className="skip-link" href="#main-content">
           本文へ移動

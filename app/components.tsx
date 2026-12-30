@@ -44,6 +44,18 @@ export function Header() {
   );
 }
 
+/** ふだんは日本語。英語版の法務ページ（`LegalLanguage`）でだけ英語を出す。 */
+function FooterText({ ja, en }: { ja: ReactNode; en: string }) {
+  return (
+    <>
+      <span className="footer-ja">{ja}</span>
+      <span className="footer-en" lang="en">
+        {en}
+      </span>
+    </>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="site-footer">
@@ -51,22 +63,41 @@ export function Footer() {
         <div>
           <p className="footer-kicker">LEARN, LOOK, FLY.</p>
           <p className="footer-statement">
-            小さなスタジオの、<br />
-            いろいろなアプリ。
+            <FooterText
+              ja={
+                <>
+                  小さなスタジオの、<br />
+                  いろいろなアプリ。
+                </>
+              }
+              en="Many kinds of apps from a small studio."
+            />
           </p>
         </div>
         <div className="footer-nav">
           <div>
             <p className="footer-label">Explore</p>
-            <Link href="/#products">アプリ一覧</Link>
-            <Link href="/about/">AIAutoLabについて</Link>
-            <Link href="/contact/">お問い合わせ</Link>
+            <Link href="/#products">
+              <FooterText ja="アプリ一覧" en="All apps" />
+            </Link>
+            <Link href="/about/">
+              <FooterText ja="AIAutoLabについて" en="About AIAutoLab" />
+            </Link>
+            <Link href="/contact/">
+              <FooterText ja="お問い合わせ" en="Contact" />
+            </Link>
           </div>
           <div>
             <p className="footer-label">Legal</p>
-            <Link href="/legal/">法的情報一覧</Link>
-            <Link href="/legal/privacy/">Webサイトのプライバシーポリシー</Link>
-            <Link href="/legal/terms/">Webサイト利用規約</Link>
+            <Link href="/legal/">
+              <FooterText ja="法的情報一覧" en="Legal information" />
+            </Link>
+            <Link href="/legal/privacy/">
+              <FooterText ja="Webサイトのプライバシーポリシー" en="Website Privacy Policy" />
+            </Link>
+            <Link href="/legal/terms/">
+              <FooterText ja="Webサイト利用規約" en="Website Terms" />
+            </Link>
           </div>
         </div>
       </div>
@@ -209,33 +240,38 @@ export function LegalNav({
   active,
   hasHome = false,
   hasTokushoho = false,
+  language = "ja",
 }: {
   slug: string;
   appName: string;
   active: "home" | "privacy" | "terms" | "tokushoho";
   hasHome?: boolean;
   hasTokushoho?: boolean;
+  language?: "ja" | "en";
 }) {
+  const en = language === "en";
+  // 英語版からは、リンク先も英語版を開く。
+  const hash = en ? "#english" : "";
   return (
-    <nav className="legal-nav" aria-label={`${appName}の案内`}>
+    <nav className="legal-nav" aria-label={en ? `${appName} pages` : `${appName}の案内`}>
       <p className="legal-nav-label">{appName}</p>
       {hasHome && (
-        <Link aria-current={active === "home" ? "page" : undefined} href={`/apps/${slug}/`}>
-          このアプリの紹介
+        <Link aria-current={active === "home" ? "page" : undefined} href={`/apps/${slug}/${hash}`}>
+          {en ? "About this app" : "このアプリの紹介"}
         </Link>
       )}
-      <Link aria-current={active === "privacy" ? "page" : undefined} href={`/apps/${slug}/privacy/`}>
-        このアプリのプライバシーポリシー
+      <Link aria-current={active === "privacy" ? "page" : undefined} href={`/apps/${slug}/privacy/${hash}`}>
+        {en ? "Privacy Policy" : "このアプリのプライバシーポリシー"}
       </Link>
-      <Link aria-current={active === "terms" ? "page" : undefined} href={`/apps/${slug}/terms/`}>
-        このアプリの利用規約
+      <Link aria-current={active === "terms" ? "page" : undefined} href={`/apps/${slug}/terms/${hash}`}>
+        {en ? "Terms of Service" : "このアプリの利用規約"}
       </Link>
       {hasTokushoho && (
         <Link aria-current={active === "tokushoho" ? "page" : undefined} href={`/apps/${slug}/tokushoho/`}>
           特定商取引法に基づく表示
         </Link>
       )}
-      <Link href="/#products">AIAutoLabのアプリ一覧へ戻る</Link>
+      <Link href="/#products">{en ? "All AIAutoLab apps" : "AIAutoLabのアプリ一覧へ戻る"}</Link>
     </nav>
   );
 }

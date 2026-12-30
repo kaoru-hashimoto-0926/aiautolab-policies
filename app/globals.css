@@ -1742,6 +1742,14 @@
     border-top: 3px solid var(--ink);
   }
 
+  /* 日英の両方を持つ法務ページは、見る人の言語の版だけを出す（legal-language.tsx） */
+  html[data-legal-lang="en"] [data-legal-version="ja"],
+  html[data-legal-lang="ja"] [data-legal-version="en"],
+  html[data-legal-lang="en"] .footer-ja,
+  html:not([data-legal-lang="en"]) .footer-en {
+    display: none;
+  }
+
   .updated {
     margin-top: 58px !important;
     color: var(--muted) !important;
