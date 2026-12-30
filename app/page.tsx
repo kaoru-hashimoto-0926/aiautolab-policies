@@ -53,17 +53,17 @@ export default function Home() {
           <div className="hero-headline">
             <p className="eyebrow light">APP DIRECTORY / TOKYO</p>
             <h1>
-              <span className="phrase">日常に役立つ</span>
-              <span className="accent">アプリを。</span>
+              <span className="phrase">学ぶも、眺めるも、</span>
+              <span className="accent">飛ぶも。</span>
             </h1>
           </div>
 
           <div className="hero-grid">
             <div className="hero-copy">
               <p className="hero-lead">
-                試験対策の学習アプリから、卓上時計まで。
+                資格の学習アプリ、卓上時計、星を飛ぶゲーム。
                 <br className="desktop-only" />
-                AIAutoLabがつくる便利なモバイルアプリをまとめています。
+                AIAutoLabがつくるモバイルアプリをまとめています。
               </p>
               <div className="hero-actions">
                 <Link className="button button-light" href="#products">
@@ -78,7 +78,7 @@ export default function Home() {
             <div className="hero-stage" aria-label="AIAutoLabのプロダクト">
               <div className="stage-label">
                 <span>STUDIO / 01</span>
-                <span>TOOLS FOR DAILY USE</span>
+                <span>LEARN / LOOK / FLY</span>
               </div>
               <div className="stage-orbit orbit-one" aria-hidden="true" />
               <div className="stage-orbit orbit-two" aria-hidden="true" />
@@ -126,14 +126,14 @@ export default function Home() {
           <p className="eyebrow">WHAT WE BELIEVE</p>
           <div>
             <h2>
-              いろいろな用事を、
+              ジャンルを問わず、
               <br />
-              <span className="serif">少しだけ扱いやすく。</span>
+              <span className="serif">ていねいにつくる。</span>
             </h2>
             <div className="belief-copy">
-              <p className="large-copy">AIAutoLabは、便利な小さなアプリを継続してつくっています。</p>
+              <p className="large-copy">AIAutoLabは、いろいろな小さなアプリをつくっています。</p>
               <p>
-                試験対策のような学習アプリから、卓上時計のような実用ツールまで。
+                資格の学習アプリも、卓上時計も、星を飛ぶゲームも。
                 目的に対してまっすぐ使えることを大切にしています。
               </p>
               <Link className="text-link" href="/about/">

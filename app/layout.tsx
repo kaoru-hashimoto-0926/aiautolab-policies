@@ -12,7 +12,7 @@ const notoSansJp = Noto_Sans_JP({
 export const metadata: Metadata = {
   metadataBase: new URL("https://aiautolab.net"),
   title: {
-    default: "AIAutoLab | 日常に役立つアプリを。",
+    default: "AIAutoLab | 学ぶも、眺めるも、飛ぶも。",
     template: "%s | AIAutoLab",
   },
   description:
@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ja_JP",
     siteName: "AIAutoLab",
-    title: "AIAutoLab | 日常に役立つアプリを。",
+    title: "AIAutoLab | 学ぶも、眺めるも、飛ぶも。",
     description: "学習アプリから実用ツールまで、シンプルで使いやすいモバイルプロダクトを。",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "AIAutoLab" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AIAutoLab | 日常に役立つアプリを。",
+    title: "AIAutoLab | 学ぶも、眺めるも、飛ぶも。",
     description: "学習アプリから実用ツールまで、シンプルで使いやすいモバイルプロダクトを。",
     images: ["/og.png"],
   },

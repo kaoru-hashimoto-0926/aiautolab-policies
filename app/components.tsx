@@ -49,10 +49,10 @@ export function Footer() {
     <footer className="site-footer">
       <div className="shell footer-top">
         <div>
-          <p className="footer-kicker">USEFUL APPS.</p>
+          <p className="footer-kicker">LEARN, LOOK, FLY.</p>
           <p className="footer-statement">
-            日常の用事を、<br />
-            もう少し軽やかに。
+            小さなスタジオの、<br />
+            いろいろなアプリ。
           </p>
         </div>
         <div className="footer-nav">
