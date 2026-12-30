@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalNav, PageHero } from "../../../components";
 
 const canonical = "/apps/droneworlds/privacy/";
@@ -43,7 +44,8 @@ export default function DroneWorldsPrivacyPage() {
               <li>アカウントの作成やログインの機能はなく、氏名やメールアドレスの入力も求めません。</li>
               <li>飛行の記録、設定、購入の状態は端末の中に保存し、開発者のサーバーには送信しません。本アプリを削除すると消えます。端末のバックアップを利用している場合は、Apple または Google のバックアップに含まれることがあります。</li>
               <li>正確な位置情報、連絡先、写真、マイク、カメラの情報は取得しません。</li>
-              <li>広告の表示や、利用状況の分析は行いません。</li>
+              <li>結果の画像は、利用者が選んだときだけ、写真への保存や共有を行います。</li>
+              <li>広告や、利用状況を分析する部品は組み込んでいません。</li>
             </ul>
             <h2>2. 購入の情報</h2>
             <p>アプリ内の購入は、App Store または Google Play が処理します。購入の履歴は各ストアに残り、取り扱いは各ストアの定めに従います。</p>
@@ -58,7 +60,7 @@ export default function DroneWorldsPrivacyPage() {
               </li>
             </ul>
             <h2>3. 第三者への提供</h2>
-            <p>法令に基づく場合を除き、開発者が受け取った利用者の情報を第三者に提供しません。</p>
+            <p>法令に基づく場合を除き、開発者が受け取った利用者の情報を第三者に提供しません。ただし、注文の情報は、各ストアで本アプリを配信するアカウントの名義人も扱うことがあります。</p>
             <h2>4. お問い合わせの情報</h2>
             <p>メールでお問い合わせいただいた場合、メールアドレスと内容を、返信と不具合の調査のために使い、必要がなくなったあとに削除します。開示、訂正、削除を希望する場合は、第7条の連絡先にご連絡ください。</p>
             <h2>5. 子どもの利用</h2>
@@ -71,6 +73,7 @@ export default function DroneWorldsPrivacyPage() {
               <div><dt>開発者</dt><dd>橋本 薫</dd></div>
               <div><dt>メールアドレス</dt><dd><a href="mailto:info@aiautolab.net">info@aiautolab.net</a></dd></div>
             </dl>
+            <p>所在地は、<Link href="/apps/droneworlds/tokushoho/">特定商取引法に基づく表示</Link>に示します。</p>
             <p className="updated">施行日: 【公開日】</p>
           </article>
         </div>
