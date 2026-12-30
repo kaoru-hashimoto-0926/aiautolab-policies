@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: "AIAutoLab",
     title: "AIAutoLab | 学ぶも、眺めるも、飛ぶも。",
     description: "学習アプリから実用ツールまで、シンプルで使いやすいモバイルプロダクトを。",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "AIAutoLab" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "学ぶも、眺めるも、飛ぶも。AIAutoLab" }],
   },
   twitter: {
     card: "summary_large_image",
