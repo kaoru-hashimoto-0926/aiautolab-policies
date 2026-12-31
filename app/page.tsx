@@ -26,6 +26,9 @@ const bySlug = (slug: string) => apps.filter((app) => app.slug === slug);
 const shownApps = apps.filter((app) => app.status !== "準備中");
 const preparingApps = apps.filter((app) => app.status === "準備中");
 
+/** Build Diary は Google の OAuth 審査中なので、「近日公開」を出さない。公開したら外してよい */
+const showsStatus = (app: AppInfo) => app.slug !== "build-diary";
+
 /** 見出しの言葉と、その言葉に当たるアプリ。アイコンは最初のアプリのものを出す */
 const words = [
   { id: "learn", word: "学ぶも", mark: "、", category: "資格", kind: "資格の学習アプリ", apps: shownApps.filter((app) => app.kind === "learning") },
@@ -46,7 +49,7 @@ function AppRow({ app }: { app: AppInfo }) {
       <div>
         <div className="home-app-head">
           <h4>{app.name}</h4>
-          <span className={app.status === "公開中" ? "is-live" : undefined}>{app.status}</span>
+          {showsStatus(app) && <span className={app.status === "公開中" ? "is-live" : undefined}>{app.status}</span>}
         </div>
         <p>{app.description}</p>
         {app.releaseNote && <p>{app.releaseNote}</p>}
@@ -107,7 +110,7 @@ export default function Home() {
               <small>{developer.category}</small>
               {app.shortName}
             </span>
-            <em>{app.status}</em>
+            {showsStatus(app) && <em>{app.status}</em>}
           </Link>
         ))}
         <div className="home-intro">
