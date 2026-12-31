@@ -23,7 +23,7 @@ export default function BuildDiaryHomePage() {
   return (
     <>
       <PageHero
-        eyebrow="DEVELOPER TOOL / 準備中"
+        eyebrow="DEVELOPER TOOL"
         title="Build Diary"
         lead="アプリの数字を、ひとつの画面で。"
         breadcrumbs={[{ label: "ホーム", href: "/" }, { label: "Build Diary" }]}
@@ -58,7 +58,7 @@ export default function BuildDiaryHomePage() {
               詳しくは<Link href="/apps/build-diary/privacy/">Build Diaryのプライバシーポリシー</Link>をご覧ください。
             </p>
             <dl>
-              <div><dt>対応OS</dt><dd>Android・iOS（準備中）</dd></div>
+              <div><dt>対応OS</dt><dd>Android・iOS</dd></div>
               <div><dt>運営者</dt><dd>橋本 薫</dd></div>
               <div><dt>お問い合わせ</dt><dd><a href={`mailto:${contactEmail}`}>{contactEmail}</a></dd></div>
               <div>
@@ -97,7 +97,7 @@ export default function BuildDiaryHomePage() {
                 <Link href="/apps/build-diary/terms/#english">Terms of Service</Link> for details.
               </p>
               <p>
-                Android and iOS (coming soon). Operator: Kaoru Hashimoto. Contact:{" "}
+                Platforms: Android and iOS. Operator: Kaoru Hashimoto. Contact:{" "}
                 <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
               </p>
             </div>
