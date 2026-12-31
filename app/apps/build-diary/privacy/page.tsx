@@ -190,6 +190,11 @@ export default function BuildDiaryPrivacyPage() {
                     <strong>端末のデータ</strong>: 端末に保存した数字は、3 年を過ぎたものから順に要約し、10 年を過ぎたものは削除します。
                   </li>
                   <li>
+                    <strong>サーバーのデータの削除</strong>: 本アプリの設定 &gt; このアプリについて &gt;「サーバーのデータを削除」から、
+                    Google の接続（端末に保存した Google Play・AdMob・Firebase のデータを含む）、ランキングへの参加と記録、
+                    匿名 ID をまとめて削除できます。
+                  </li>
+                  <li>
                     <a href={`mailto:${contactEmail}`}>{contactEmail}</a> へのご連絡でも削除を承ります。
                   </li>
                 </ul>
@@ -229,10 +234,26 @@ export default function BuildDiaryPrivacyPage() {
                 </p>
                 <p>
                   本アプリからいつでもランキングをやめられます。やめると、ニックネーム、登録したアプリ、記録と、
-                  今の期間と 1 つ前の期間の成績をサーバーから削除します。それより前の期間の成績はだれにも表示されません。
-                  その削除を希望する場合は <a href={`mailto:${contactEmail}`}>{contactEmail}</a> へご連絡ください。
+                  今の期間と 1 つ前の期間の成績をサーバーから削除します。
+                  それより前の期間の成績はだれにも表示されず、参加中かどうかにかかわらず、毎日の処理で自動的に削除します。
+                  ランキングへの送信が 180 日間ない場合は、参加をやめたときと同じ情報を自動的に削除します。
                   不適切なニックネームや紹介文は、自動のチェックや運営者の判断により、表示しない、または削除することがあります。
                 </p>
+                <p>
+                  ほかの参加者のアプリを通報したり、その参加者を表示しないようにしたりできます。そのとき、次の情報をサーバーに保存します。
+                  ほかの参加者には公開しません。
+                </p>
+                <ul>
+                  <li>
+                    <strong>通報</strong>: 通報されたアプリとその登録者の匿名 ID、通報の理由、日時、そのときのニックネーム・アプリ名・紹介文。
+                    運営者が内容を確かめるために使います。通報した人の匿名 ID はそのままでは保存せず、同じ通報の重複を防ぐための、
+                    元に戻せない形に変換した値だけを使います。通報された人がランキングをやめたとき、または 180 日後に削除します
+                  </li>
+                  <li>
+                    <strong>表示しない人</strong>: 表示しないことにした参加者の匿名 ID と日時。その参加者のアプリを表示しないために使います。
+                    「また表示する」を選んだとき、またはランキングをやめたときに削除します
+                  </li>
+                </ul>
 
                 <h2>9. その他の情報</h2>
                 <ul>
@@ -300,7 +321,7 @@ export default function BuildDiaryPrivacyPage() {
                     </dd>
                   </div>
                 </dl>
-                <p className="updated">施行日: 2026年12月3日　最終更新日: 2026年12月26日</p>
+                <p className="updated">施行日: 2026年12月3日　最終更新日: 2026年12月31日</p>
               </article>
             </div>
           </section>
@@ -419,6 +440,11 @@ export default function BuildDiaryPrivacyPage() {
                     are deleted.
                   </li>
                   <li>
+                    <strong>Delete server data</strong>: In the App, go to Settings &gt; About &gt; Delete server data to
+                    delete all of the following at once: your Google connection (including the Google Play, AdMob and Firebase data
+                    stored on your device), your participation and records in Rankings, and your anonymous ID.
+                  </li>
+                  <li>
                     You can also ask us to delete your data by emailing <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
                   </li>
                 </ul>
@@ -464,9 +490,27 @@ export default function BuildDiaryPrivacyPage() {
                 <p>
                   You can leave Rankings in the App at any time. We then delete from our server your nickname, the apps you
                   entered, your records, and your results for the current and previous periods. Results for older periods are not
-                  shown to anyone; to have them deleted, email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+                  shown to anyone and are deleted automatically by a daily process, whether or not you are still in Rankings. If
+                  nothing is sent to Rankings for 180 days, we automatically delete the same information as when you leave.
                   Inappropriate nicknames or introductions may be hidden or removed by automatic checks or at our discretion.
                 </p>
+                <p>
+                  You can report another participant&apos;s app or hide a participant. When you do, we store the following on our
+                  server. It is not shown to other participants.
+                </p>
+                <ul>
+                  <li>
+                    <strong>Reports</strong>: the reported app and the anonymous ID of the participant who entered it, the reason,
+                    the time, and the nickname, app name and introduction as they were at that time. We use this to review the
+                    report. We do not store the anonymous ID of the person who reported as it is; to avoid duplicate reports, we
+                    only use a value converted from it that cannot be turned back. A report is deleted when the reported
+                    participant leaves Rankings, or after 180 days
+                  </li>
+                  <li>
+                    <strong>Hidden people</strong>: the anonymous ID of each participant you hide, and the time. We use this to keep
+                    their apps out of your view. It is deleted when you choose &quot;Show again&quot; or leave Rankings
+                  </li>
+                </ul>
 
                 <h2>9. Other information</h2>
                 <ul>
@@ -536,7 +580,7 @@ export default function BuildDiaryPrivacyPage() {
                     </dd>
                   </div>
                 </dl>
-                <p className="updated">Effective date: December 3, 2026. Last updated: December 26, 2026</p>
+                <p className="updated">Effective date: December 3, 2026. Last updated: December 31, 2026</p>
               </article>
             </div>
           </section>
