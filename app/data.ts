@@ -596,7 +596,7 @@ export const apps: AppInfo[] = [
     longDescription:
       "Google Play Console、App Store Connect、AdMob、Google アナリティクス（Firebase）から、自分のアプリの数字を読み取り専用でまとめて表示する、個人でアプリを作っている人のためのアプリです。",
     platforms: "Android・iOS",
-    icon: "/assets/images/build-diary.png",
+    icon: "/assets/images/build-diary-icon.png",
     accent: "mint",
     kind: "utility",
     features: [
