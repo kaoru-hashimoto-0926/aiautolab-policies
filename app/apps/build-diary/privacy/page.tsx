@@ -35,7 +35,7 @@ const scopesJa = [
     "利用者が入力した Play Console のアカウントのレポート用バケットにある、インストール統計と売上レポートのファイル（stats/installs/・sales/）",
     "ダウンロード数・国別ダウンロード数・売上の表示",
   ],
-  ["Play Developer Reporting（playdeveloperreporting）", "利用者が Play Console で見られるアプリの一覧とアプリ名", "表示するアプリを選ぶため"],
+  ["Play Developer Reporting（playdeveloperreporting）", "利用者が Play Console で見られるアプリの一覧とアプリ名、配布中のトラックの種類", "表示するアプリを選ぶため（内部テストだけのアプリと未配布のアプリには、そう表示する）"],
   ["AdMob の読み取り（admob.readonly、任意）", "AdMob のアカウント、アプリ、見込み収益", "広告収益の表示"],
   [
     "Google アナリティクスの読み取り（analytics.readonly、任意）",
@@ -51,7 +51,7 @@ const scopesEn = [
     "The install statistics and sales report files (stats/installs/, sales/) in the Google Play Console report bucket of the developer account you enter",
     "To show downloads, downloads by country and sales",
   ],
-  ["Play Developer Reporting (playdeveloperreporting)", "The list of apps you can access in Play Console and their names", "So you can choose which apps to show"],
+  ["Play Developer Reporting (playdeveloperreporting)", "The list of apps you can access in Play Console, their names, and which release tracks they are on", "So you can choose which apps to show, with apps that are only in internal testing or not released labeled"],
   ["AdMob, read-only (admob.readonly) — optional", "Your AdMob publisher account, its apps and estimated earnings", "To show ad earnings"],
   [
     "Google Analytics, read-only (analytics.readonly) — optional",
@@ -321,7 +321,7 @@ export default function BuildDiaryPrivacyPage() {
                     </dd>
                   </div>
                 </dl>
-                <p className="updated">施行日: 2026年12月3日　最終更新日: 2026年12月31日</p>
+                <p className="updated">施行日: 2026年12月3日　最終更新日: 2027年1月2日</p>
               </article>
             </div>
           </section>
@@ -580,7 +580,7 @@ export default function BuildDiaryPrivacyPage() {
                     </dd>
                   </div>
                 </dl>
-                <p className="updated">Effective date: December 3, 2026. Last updated: December 31, 2026</p>
+                <p className="updated">Effective date: December 3, 2026. Last updated: January 2, 2027</p>
               </article>
             </div>
           </section>
